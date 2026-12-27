@@ -333,7 +333,7 @@ def main() -> int:
                 check("Offline-Reload zeigt App-Shell", "PreisWacht" in offline_text and len(offline_text) > 200, offline_text[:80])
                 check("Offline: Banner 'Offline' sichtbar", "Offline" in offline_text)
                 cached = pg.evaluate("""() => {
-                    const card = [...document.querySelectorAll('.kpi-card')].find((c) => (c.innerText || '').includes('Weizen'));
+                    const card = [...document.querySelectorAll('.kpi-card')].find((c) => (c.textContent || '').includes('Weizen'));
                     if (!card) return null;
                     const v = card.querySelector('.value-num');
                     const s = card.querySelector('.kpi-sub');
