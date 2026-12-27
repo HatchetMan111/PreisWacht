@@ -49,6 +49,9 @@ class Scheduler:
             interval = int(spec.get("interval", 3600))
             state = states.get(sid) or {}
             last = state.get("last_attempt_unix") or 0
+            # Nach einem Fehlschlag zeitnah erneut versuchen statt volle Intervall-Pause.
+            if last and state.get("ok") == 0:
+                interval = min(interval, 600)
             if empty or not last or now - last >= interval:
                 due.append(sid)
         return due

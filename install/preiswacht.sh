@@ -877,10 +877,10 @@ if [[ -f /var/lib/preiswacht/preiswacht.sqlite3 ]]; then
 fi
 
 if [[ ! -f /var/lib/preiswacht/preiswacht.sqlite3 ]]; then
-  echo ">>> Erstdaten laden (Husfarm, EU-Agridata, VEZG, World Bank) – kann 1–3 Minuten dauern ..."
+  echo ">>> Erstdaten laden (Husfarm, EU-Agridata, VEZG, World Bank) – kann 3–8 Minuten dauern ..."
   if runuser -u preiswacht -- env PYTHONPATH=/opt/preiswacht/backend \
        PW_DATA_DIR=/var/lib/preiswacht PW_OUTLOOK_PATH=/opt/preiswacht/data/outlook.json \
-       timeout 420 /opt/preiswacht/.venv/bin/python -m preiswacht.ingest --once \
+       timeout 600 /opt/preiswacht/.venv/bin/python -m preiswacht.ingest --once \
        --data-dir /var/lib/preiswacht; then
     echo "    Erstabruf abgeschlossen."
   else

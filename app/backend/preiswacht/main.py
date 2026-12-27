@@ -29,6 +29,10 @@ from .store import Store
 
 logger = logging.getLogger("preiswacht")
 
+# Scheduler-/Quellen-Logs im Journal sichtbar machen (uvicorn konfiguriert nur eigene Logger).
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)
+
 CSP = (
     "default-src 'self'; "
     "script-src 'self'; "

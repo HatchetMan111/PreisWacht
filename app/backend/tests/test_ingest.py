@@ -92,6 +92,14 @@ def test_scheduler_due_sources(settings, store):
     with store.conn() as con:
         con.execute("UPDATE sources SET last_attempt_unix = ? WHERE id = 'husfarm'", (old,))
     assert sched._due_sources() == ["husfarm"]
+    # Fehlgeschlagene Quelle wird schon nach 10 Minuten erneut versucht
+    with store.conn() as con:
+        con.execute("UPDATE sources SET last_attempt_unix = ? WHERE id = 'husfarm'", (int(time.time()),))
+    store.set_source_result("vezg", False, 0, "kaputt")
+    assert sched._due_sources() == []
+    with store.conn() as con:
+        con.execute("UPDATE sources SET last_attempt_unix = ? WHERE id = 'vezg'", (int(time.time()) - 601,))
+    assert sched._due_sources() == ["vezg"]
 
 
 def test_scheduler_disabled_start_is_noop(tmp_path, store):
