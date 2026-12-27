@@ -1,0 +1,397 @@
+[ {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "14/12/2026",
+  "endDate" : "20/12/2026",
+  "price" : "€143.80",
+  "unit" : "100 KG",
+  "weekNumber" : 51,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "14/12/2026",
+  "endDate" : "20/12/2026",
+  "price" : "€36.10",
+  "unit" : "P",
+  "weekNumber" : 51,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "14/12/2026",
+  "endDate" : "20/12/2026",
+  "price" : "€141.57",
+  "unit" : "100 KG",
+  "weekNumber" : 51,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "14/12/2026",
+  "endDate" : "20/12/2026",
+  "price" : "€116.01",
+  "unit" : "100 KG",
+  "weekNumber" : 51,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "07/12/2026",
+  "endDate" : "13/12/2026",
+  "price" : "€144.35",
+  "unit" : "100 KG",
+  "weekNumber" : 50,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "07/12/2026",
+  "endDate" : "13/12/2026",
+  "price" : "€35.20",
+  "unit" : "P",
+  "weekNumber" : 50,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "07/12/2026",
+  "endDate" : "13/12/2026",
+  "price" : "€116.88",
+  "unit" : "100 KG",
+  "weekNumber" : 50,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "07/12/2026",
+  "endDate" : "13/12/2026",
+  "price" : "€141.73",
+  "unit" : "100 KG",
+  "weekNumber" : 50,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "30/11/2026",
+  "endDate" : "06/12/2026",
+  "price" : "€141.04",
+  "unit" : "100 KG",
+  "weekNumber" : 49,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "30/11/2026",
+  "endDate" : "06/12/2026",
+  "price" : "€112.82",
+  "unit" : "100 KG",
+  "weekNumber" : 49,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "30/11/2026",
+  "endDate" : "06/12/2026",
+  "price" : "€33.10",
+  "unit" : "P",
+  "weekNumber" : 49,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "30/11/2026",
+  "endDate" : "06/12/2026",
+  "price" : "€144.42",
+  "unit" : "100 KG",
+  "weekNumber" : 49,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "23/11/2026",
+  "endDate" : "29/11/2026",
+  "price" : "€142.01",
+  "unit" : "100 KG",
+  "weekNumber" : 48,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "23/11/2026",
+  "endDate" : "29/11/2026",
+  "price" : "€32.10",
+  "unit" : "P",
+  "weekNumber" : 48,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "23/11/2026",
+  "endDate" : "29/11/2026",
+  "price" : "€144.47",
+  "unit" : "100 KG",
+  "weekNumber" : 48,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "23/11/2026",
+  "endDate" : "29/11/2026",
+  "price" : "€118.19",
+  "unit" : "100 KG",
+  "weekNumber" : 48,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "16/11/2026",
+  "endDate" : "22/11/2026",
+  "price" : "€144.58",
+  "unit" : "100 KG",
+  "weekNumber" : 47,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "16/11/2026",
+  "endDate" : "22/11/2026",
+  "price" : "€31.20",
+  "unit" : "P",
+  "weekNumber" : 47,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "16/11/2026",
+  "endDate" : "22/11/2026",
+  "price" : "€141.74",
+  "unit" : "100 KG",
+  "weekNumber" : 47,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "16/11/2026",
+  "endDate" : "22/11/2026",
+  "price" : "€116.96",
+  "unit" : "100 KG",
+  "weekNumber" : 47,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "09/11/2026",
+  "endDate" : "15/11/2026",
+  "price" : "€113.17",
+  "unit" : "100 KG",
+  "weekNumber" : 46,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "09/11/2026",
+  "endDate" : "15/11/2026",
+  "price" : "€140.39",
+  "unit" : "100 KG",
+  "weekNumber" : 46,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "09/11/2026",
+  "endDate" : "15/11/2026",
+  "price" : "€144.35",
+  "unit" : "100 KG",
+  "weekNumber" : 46,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "09/11/2026",
+  "endDate" : "15/11/2026",
+  "price" : "€30.20",
+  "unit" : "P",
+  "weekNumber" : 46,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "02/11/2026",
+  "endDate" : "08/11/2026",
+  "price" : "€142.40",
+  "unit" : "100 KG",
+  "weekNumber" : 45,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "02/11/2026",
+  "endDate" : "08/11/2026",
+  "price" : "€145.16",
+  "unit" : "100 KG",
+  "weekNumber" : 45,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "02/11/2026",
+  "endDate" : "08/11/2026",
+  "price" : "€114.23",
+  "unit" : "100 KG",
+  "weekNumber" : 45,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "02/11/2026",
+  "endDate" : "08/11/2026",
+  "price" : "€35.80",
+  "unit" : "P",
+  "weekNumber" : 45,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "26/10/2026",
+  "endDate" : "01/11/2026",
+  "price" : "€119.41",
+  "unit" : "100 KG",
+  "weekNumber" : 44,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "26/10/2026",
+  "endDate" : "01/11/2026",
+  "price" : "€145.25",
+  "unit" : "100 KG",
+  "weekNumber" : 44,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "26/10/2026",
+  "endDate" : "01/11/2026",
+  "price" : "€30.80",
+  "unit" : "P",
+  "weekNumber" : 44,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "26/10/2026",
+  "endDate" : "01/11/2026",
+  "price" : "€148.06",
+  "unit" : "100 KG",
+  "weekNumber" : 44,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "19/10/2026",
+  "endDate" : "25/10/2026",
+  "price" : "€34.50",
+  "unit" : "P",
+  "weekNumber" : 43,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "19/10/2026",
+  "endDate" : "25/10/2026",
+  "price" : "€152.36",
+  "unit" : "100 KG",
+  "weekNumber" : 43,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "19/10/2026",
+  "endDate" : "25/10/2026",
+  "price" : "€149.92",
+  "unit" : "100 KG",
+  "weekNumber" : 43,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "19/10/2026",
+  "endDate" : "25/10/2026",
+  "price" : "€120.62",
+  "unit" : "100 KG",
+  "weekNumber" : 43,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "12/10/2026",
+  "endDate" : "18/10/2026",
+  "price" : "€128.41",
+  "unit" : "100 KG",
+  "weekNumber" : 42,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "12/10/2026",
+  "endDate" : "18/10/2026",
+  "price" : "€153.98",
+  "unit" : "100 KG",
+  "weekNumber" : 42,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "12/10/2026",
+  "endDate" : "18/10/2026",
+  "price" : "€151.38",
+  "unit" : "100 KG",
+  "weekNumber" : 42,
+  "pigClass" : "E"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "12/10/2026",
+  "endDate" : "18/10/2026",
+  "price" : "€35.10",
+  "unit" : "P",
+  "weekNumber" : 42,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "05/10/2026",
+  "endDate" : "11/10/2026",
+  "price" : "€35.20",
+  "unit" : "P",
+  "weekNumber" : 41,
+  "pigClass" : "Piglet"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "05/10/2026",
+  "endDate" : "11/10/2026",
+  "price" : "€156.88",
+  "unit" : "100 KG",
+  "weekNumber" : 41,
+  "pigClass" : "S"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "05/10/2026",
+  "endDate" : "11/10/2026",
+  "price" : "€126.09",
+  "unit" : "100 KG",
+  "weekNumber" : 41,
+  "pigClass" : "R"
+}, {
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany",
+  "beginDate" : "05/10/2026",
+  "endDate" : "11/10/2026",
+  "price" : "€154.64",
+  "unit" : "100 KG",
+  "weekNumber" : 41,
+  "pigClass" : "E"
+} ]

@@ -1,0 +1,67 @@
+{
+  "as_of": "2026-12-27",
+  "note": "Langfristige Marktprojektionen offizieller Institutionen. Es handelt sich um Szenarien/Projektionen bei Annahmen über Politik, Wetter und Märkte – keine Vorhersage und keine Anlage- oder Handelsberatung.",
+  "entries": [
+    {
+      "id": "eu-outlook-2026-2035",
+      "title": "EU Agricultural Outlook 2026–2035",
+      "publisher": "Europäische Kommission, Generaldirektion Landwirtschaft (DG AGRI)",
+      "date": "Dezember 2026",
+      "horizon": "bis 2035",
+      "url": "https://agriculture.ec.europa.eu/data-and-analysis/markets/outlook/medium-term_en",
+      "summary": "Mittelfristiger Ausblick für die EU-Agrarmärkte und -Einkommen bei unveränderter Agrarpolitik. Ackerbaubetriebe gewinnen real, Veredlungs- und Milchviehbetriebe verlieren.",
+      "facts": [
+        {"label": "Ackerbau: Bruttoeinkommen real", "value": "+10,8 %", "detail": "2035 ggü. Ø 2024–2026"},
+        {"label": "Schweine-/Geflügelhaltung: Bruttoeinkommen real", "value": "−14,1 %", "detail": "2035 ggü. Ø 2024–2026"},
+        {"label": "Milchvieh: Bruttoeinkommen real", "value": "−5,5 %", "detail": "2035 ggü. Ø 2024–2026"},
+        {"label": "Getreidepreise real", "value": "+6,4 %", "detail": "bis 2035"},
+        {"label": "Milcherzeugerpreise real", "value": "−12,2 %", "detail": "bis 2035"},
+        {"label": "Futtermittelpreise EU", "value": "+22,3 %", "detail": "bis 2035"},
+        {"label": "EU-Schweinefleischproduktion", "value": "−1,27 Mio. t", "detail": "bis 2035"}
+      ]
+    },
+    {
+      "id": "oecd-fao-outlook-2026-2035",
+      "title": "OECD-FAO Agricultural Outlook 2026–2035",
+      "publisher": "OECD und FAO",
+      "date": "Juni 2026",
+      "horizon": "2026–2035",
+      "url": "https://www.oecd.org/en/publications/oecd-fao-agricultural-outlook-2026-2035_47874669-en.html",
+      "summary": "10-Jahres-Baseline für Getreide, Ölsaaten, Fleisch, Milch und weitere Märkte. Die nominalen Getreidepreise setzen ihren mittelfristigen Aufwärtstrend fort.",
+      "facts": [
+        {"label": "Weizenpreis 2035", "value": "≈ 307 USD/t", "detail": "nominal, Projektion"},
+        {"label": "Getreidepreise", "value": "steigend", "detail": "mittelfristiger Aufwärtstrend"},
+        {"label": "Abdeckung", "value": "Getreide, Ölsaaten, Fleisch, Milch", "detail": "10-Jahres-Projektion"}
+      ]
+    },
+    {
+      "id": "thuenen-baseline-2034",
+      "title": "Thünen-Baseline – Deutschlands Landwirtschaft bis 2034",
+      "publisher": "Thünen-Institut",
+      "date": "2025/2026",
+      "horizon": "bis 2034/2035",
+      "url": "https://www.thuenen.de/de/thuenen-institut/verbundstrukturen/thuenen-modellverbund/die-thuenen-baseline/deutschlands-landwirtschaft-bis-2034",
+      "summary": "Agrarökonomische Projektion für Deutschland bei Fortführung der derzeitigen Agrarpolitik: Milchmarkt entwickelt sich positiv, Getreideanbau und Fleischerzeugung gehen zurück.",
+      "facts": [
+        {"label": "Milchmarkt", "value": "Preise positiv", "detail": "Milchleistung steigt weiter"},
+        {"label": "Getreideanbau", "value": "rückläufig", "detail": "bis 2034"},
+        {"label": "Fleischerzeugung", "value": "rückläufig", "detail": "bis 2034"}
+      ]
+    },
+    {
+      "id": "worldbank-cmo-oct-2026",
+      "title": "World Bank Commodity Markets Outlook – Oktober 2026",
+      "publisher": "Weltbank",
+      "date": "28. Oktober 2026",
+      "horizon": "2026–2027",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "summary": "Kurz- bis mittelfristiger Ausblick für internationale Rohstoffpreise. Für Lebensmittelrohstoffe und Dünger werden 2026 spürbare Preissteigerungen erwartet.",
+      "facts": [
+        {"label": "Lebensmittelrohstoffe 2026", "value": "≈ +10 %", "detail": "Basisprognose"},
+        {"label": "Lebensmittelrohstoffe 2027", "value": "≈ +7 %", "detail": "Basisprognose"},
+        {"label": "Düngemittel 2026", "value": "≈ +14 %", "detail": "2027 zurück auf 2025-Niveau"},
+        {"label": "Risikoszenario 2027", "value": "+12 %", "detail": "gegenüber Basisprognose bei zusätzlichen Störungen"}
+      ]
+    }
+  ]
+}

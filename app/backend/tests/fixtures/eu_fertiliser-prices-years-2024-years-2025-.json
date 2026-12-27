@@ -1,0 +1,289 @@
+[ {
+  "year" : 2026,
+  "quarter" : "Q4",
+  "month" : "Oct",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 364.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q4",
+  "month" : "Oct",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 490.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q4",
+  "month" : "Oct",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 738.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q3",
+  "month" : "Jul",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 366.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q3",
+  "month" : "Jul",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 447.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q3",
+  "month" : "Jul",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 729.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q2",
+  "month" : "Apr",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 367.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q2",
+  "month" : "Apr",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 552.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q2",
+  "month" : "Apr",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 697.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q1",
+  "month" : "Jan",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 363.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q1",
+  "month" : "Jan",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 405.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2026,
+  "quarter" : "Q1",
+  "month" : "Jan",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 600.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q4",
+  "month" : "Oct",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 368.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q4",
+  "month" : "Oct",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 364.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q4",
+  "month" : "Oct",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 606.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q3",
+  "month" : "Jul",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 366.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q3",
+  "month" : "Jul",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 389.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q3",
+  "month" : "Jul",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 620.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q2",
+  "month" : "Apr",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 360.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q2",
+  "month" : "Apr",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 376.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q2",
+  "month" : "Apr",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 569.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q1",
+  "month" : "Jan",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 330.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q1",
+  "month" : "Jan",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 365.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2025,
+  "quarter" : "Q1",
+  "month" : "Jan",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 552.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q4",
+  "month" : "Oct",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 339.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q4",
+  "month" : "Oct",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 328.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q4",
+  "month" : "Oct",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 602.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q3",
+  "month" : "Jul",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 350.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q3",
+  "month" : "Jul",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 324.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q3",
+  "month" : "Jul",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 590.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q2",
+  "month" : "Apr",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 373.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q2",
+  "month" : "Apr",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 317.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q2",
+  "month" : "Apr",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 581.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q1",
+  "month" : "Jan",
+  "memberStateName" : "European Commission",
+  "product" : "K (Potash)",
+  "price" : 400.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q1",
+  "month" : "Jan",
+  "memberStateName" : "European Commission",
+  "product" : "N (Nitrogen)",
+  "price" : 340.0,
+  "unit" : "€/tonne"
+}, {
+  "year" : 2024,
+  "quarter" : "Q1",
+  "month" : "Jan",
+  "memberStateName" : "European Commission",
+  "product" : "P (Phosphorus)",
+  "price" : 584.0,
+  "unit" : "€/tonne"
+} ]

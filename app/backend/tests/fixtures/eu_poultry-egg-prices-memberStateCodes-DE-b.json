@@ -1,0 +1,3061 @@
+[ {
+  "beginDate" : "14/12/2026",
+  "endDate" : "20/12/2026",
+  "price" : "€378.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 51,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/12/2026",
+  "endDate" : "20/12/2026",
+  "price" : "€224.26",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 51,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/12/2026",
+  "endDate" : "20/12/2026",
+  "price" : "€555.74",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 51,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/12/2026",
+  "endDate" : "13/12/2026",
+  "price" : "€555.74",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 50,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/12/2026",
+  "endDate" : "13/12/2026",
+  "price" : "€224.26",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 50,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/12/2026",
+  "endDate" : "13/12/2026",
+  "price" : "€378.49",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 50,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "30/11/2026",
+  "endDate" : "06/12/2026",
+  "price" : "€555.74",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 49,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "30/11/2026",
+  "endDate" : "06/12/2026",
+  "price" : "€378.49",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 49,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "30/11/2026",
+  "endDate" : "06/12/2026",
+  "price" : "€224.26",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 49,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/11/2026",
+  "endDate" : "29/11/2026",
+  "price" : "€224.26",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 48,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/11/2026",
+  "endDate" : "29/11/2026",
+  "price" : "€378.49",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 48,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/11/2026",
+  "endDate" : "29/11/2026",
+  "price" : "€555.74",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 48,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/11/2026",
+  "endDate" : "22/11/2026",
+  "price" : "€378.49",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 47,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/11/2026",
+  "endDate" : "22/11/2026",
+  "price" : "€555.74",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 47,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/11/2026",
+  "endDate" : "22/11/2026",
+  "price" : "€224.26",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 47,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/11/2026",
+  "endDate" : "15/11/2026",
+  "price" : "€224.26",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 46,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/11/2026",
+  "endDate" : "15/11/2026",
+  "price" : "€378.49",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 46,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/11/2026",
+  "endDate" : "15/11/2026",
+  "price" : "€555.74",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 46,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/11/2026",
+  "endDate" : "08/11/2026",
+  "price" : "€227.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 45,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/11/2026",
+  "endDate" : "08/11/2026",
+  "price" : "€555.74",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 45,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/11/2026",
+  "endDate" : "08/11/2026",
+  "price" : "€378.49",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 45,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "26/10/2026",
+  "endDate" : "01/11/2026",
+  "price" : "€227.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 44,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "26/10/2026",
+  "endDate" : "01/11/2026",
+  "price" : "€378.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 44,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "26/10/2026",
+  "endDate" : "01/11/2026",
+  "price" : "€555.74",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 44,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "19/10/2026",
+  "endDate" : "25/10/2026",
+  "price" : "€378.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 43,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "19/10/2026",
+  "endDate" : "25/10/2026",
+  "price" : "€227.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 43,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "19/10/2026",
+  "endDate" : "25/10/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 43,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "12/10/2026",
+  "endDate" : "18/10/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 42,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "12/10/2026",
+  "endDate" : "18/10/2026",
+  "price" : "€227.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 42,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "12/10/2026",
+  "endDate" : "18/10/2026",
+  "price" : "€378.20",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 42,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "05/10/2026",
+  "endDate" : "11/10/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 41,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "05/10/2026",
+  "endDate" : "11/10/2026",
+  "price" : "€378.20",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 41,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "05/10/2026",
+  "endDate" : "11/10/2026",
+  "price" : "€228.32",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 41,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "28/09/2026",
+  "endDate" : "04/10/2026",
+  "price" : "€378.20",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 40,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "28/09/2026",
+  "endDate" : "04/10/2026",
+  "price" : "€228.32",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 40,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "28/09/2026",
+  "endDate" : "04/10/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 40,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "21/09/2026",
+  "endDate" : "27/09/2026",
+  "price" : "€378.20",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 39,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "21/09/2026",
+  "endDate" : "27/09/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 39,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "21/09/2026",
+  "endDate" : "27/09/2026",
+  "price" : "€228.32",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 39,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/09/2026",
+  "endDate" : "20/09/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 38,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/09/2026",
+  "endDate" : "20/09/2026",
+  "price" : "€225.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 38,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/09/2026",
+  "endDate" : "20/09/2026",
+  "price" : "€378.20",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 38,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/09/2026",
+  "endDate" : "13/09/2026",
+  "price" : "€225.19",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 37,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/09/2026",
+  "endDate" : "13/09/2026",
+  "price" : "€378.20",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 37,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/09/2026",
+  "endDate" : "13/09/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 37,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "31/08/2026",
+  "endDate" : "06/09/2026",
+  "price" : "€221.20",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 36,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "31/08/2026",
+  "endDate" : "06/09/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 36,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "31/08/2026",
+  "endDate" : "06/09/2026",
+  "price" : "€377.76",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 36,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/08/2026",
+  "endDate" : "30/08/2026",
+  "price" : "€221.20",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 35,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/08/2026",
+  "endDate" : "30/08/2026",
+  "price" : "€375.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 35,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/08/2026",
+  "endDate" : "30/08/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 35,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/08/2026",
+  "endDate" : "23/08/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 34,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/08/2026",
+  "endDate" : "23/08/2026",
+  "price" : "€218.93",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 34,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/08/2026",
+  "endDate" : "23/08/2026",
+  "price" : "€376.14",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 34,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/08/2026",
+  "endDate" : "16/08/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 33,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/08/2026",
+  "endDate" : "16/08/2026",
+  "price" : "€376.14",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 33,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/08/2026",
+  "endDate" : "16/08/2026",
+  "price" : "€210.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 33,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/08/2026",
+  "endDate" : "09/08/2026",
+  "price" : "€376.14",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 32,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/08/2026",
+  "endDate" : "09/08/2026",
+  "price" : "€205.11",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 32,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/08/2026",
+  "endDate" : "09/08/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 32,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/07/2026",
+  "endDate" : "02/08/2026",
+  "price" : "€376.14",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 31,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/07/2026",
+  "endDate" : "02/08/2026",
+  "price" : "€545.13",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 31,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/07/2026",
+  "endDate" : "02/08/2026",
+  "price" : "€200.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 31,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/07/2026",
+  "endDate" : "26/07/2026",
+  "price" : "€377.12",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 30,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/07/2026",
+  "endDate" : "26/07/2026",
+  "price" : "€200.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 30,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/07/2026",
+  "endDate" : "26/07/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 30,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/07/2026",
+  "endDate" : "12/07/2026",
+  "price" : "€212.61",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 28,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/07/2026",
+  "endDate" : "12/07/2026",
+  "price" : "€384.10",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 28,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/07/2026",
+  "endDate" : "12/07/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 28,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/06/2026",
+  "endDate" : "05/07/2026",
+  "price" : "€396.64",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 27,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/06/2026",
+  "endDate" : "05/07/2026",
+  "price" : "€228.59",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 27,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/06/2026",
+  "endDate" : "05/07/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 27,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "22/06/2026",
+  "endDate" : "28/06/2026",
+  "price" : "€396.64",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 26,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "22/06/2026",
+  "endDate" : "28/06/2026",
+  "price" : "€243.76",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 26,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "22/06/2026",
+  "endDate" : "28/06/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 26,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "15/06/2026",
+  "endDate" : "21/06/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 25,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "15/06/2026",
+  "endDate" : "21/06/2026",
+  "price" : "€251.38",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 25,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "15/06/2026",
+  "endDate" : "21/06/2026",
+  "price" : "€396.64",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 25,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "08/06/2026",
+  "endDate" : "14/06/2026",
+  "price" : "€260.17",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 24,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "08/06/2026",
+  "endDate" : "14/06/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 24,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "08/06/2026",
+  "endDate" : "14/06/2026",
+  "price" : "€396.64",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 24,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "01/06/2026",
+  "endDate" : "07/06/2026",
+  "price" : "€272.08",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 23,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "01/06/2026",
+  "endDate" : "07/06/2026",
+  "price" : "€397.44",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 23,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "01/06/2026",
+  "endDate" : "07/06/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 23,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "25/05/2026",
+  "endDate" : "31/05/2026",
+  "price" : "€397.44",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 22,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "25/05/2026",
+  "endDate" : "31/05/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 22,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "25/05/2026",
+  "endDate" : "31/05/2026",
+  "price" : "€280.50",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 22,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "18/05/2026",
+  "endDate" : "24/05/2026",
+  "price" : "€398.08",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 21,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "18/05/2026",
+  "endDate" : "24/05/2026",
+  "price" : "€288.12",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 21,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "18/05/2026",
+  "endDate" : "24/05/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 21,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "11/05/2026",
+  "endDate" : "17/05/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 20,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "11/05/2026",
+  "endDate" : "17/05/2026",
+  "price" : "€398.08",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 20,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "11/05/2026",
+  "endDate" : "17/05/2026",
+  "price" : "€294.88",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 20,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "04/05/2026",
+  "endDate" : "10/05/2026",
+  "price" : "€301.27",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 19,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "04/05/2026",
+  "endDate" : "10/05/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 19,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "04/05/2026",
+  "endDate" : "10/05/2026",
+  "price" : "€398.08",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 19,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/04/2026",
+  "endDate" : "03/05/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 18,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/04/2026",
+  "endDate" : "03/05/2026",
+  "price" : "€398.08",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 18,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/04/2026",
+  "endDate" : "03/05/2026",
+  "price" : "€310.85",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 18,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/04/2026",
+  "endDate" : "26/04/2026",
+  "price" : "€316.87",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 17,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/04/2026",
+  "endDate" : "26/04/2026",
+  "price" : "€547.22",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 17,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/04/2026",
+  "endDate" : "26/04/2026",
+  "price" : "€397.44",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 17,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "13/04/2026",
+  "endDate" : "19/04/2026",
+  "price" : "€326.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 16,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "13/04/2026",
+  "endDate" : "19/04/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 16,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "13/04/2026",
+  "endDate" : "19/04/2026",
+  "price" : "€397.98",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 16,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/04/2026",
+  "endDate" : "12/04/2026",
+  "price" : "€404.32",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 15,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/04/2026",
+  "endDate" : "12/04/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 15,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/04/2026",
+  "endDate" : "12/04/2026",
+  "price" : "€331.68",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 15,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "30/03/2026",
+  "endDate" : "05/04/2026",
+  "price" : "€404.32",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 14,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "30/03/2026",
+  "endDate" : "05/04/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 14,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "30/03/2026",
+  "endDate" : "05/04/2026",
+  "price" : "€335.67",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 14,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/03/2026",
+  "endDate" : "29/03/2026",
+  "price" : "€404.32",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 13,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/03/2026",
+  "endDate" : "29/03/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 13,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/03/2026",
+  "endDate" : "29/03/2026",
+  "price" : "€337.27",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 13,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/03/2026",
+  "endDate" : "22/03/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 12,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/03/2026",
+  "endDate" : "22/03/2026",
+  "price" : "€336.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 12,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/03/2026",
+  "endDate" : "22/03/2026",
+  "price" : "€403.68",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 12,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/03/2026",
+  "endDate" : "15/03/2026",
+  "price" : "€336.41",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 11,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/03/2026",
+  "endDate" : "15/03/2026",
+  "price" : "€395.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 11,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/03/2026",
+  "endDate" : "15/03/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 11,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/03/2026",
+  "endDate" : "08/03/2026",
+  "price" : "€330.82",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 10,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/03/2026",
+  "endDate" : "08/03/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 10,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/03/2026",
+  "endDate" : "08/03/2026",
+  "price" : "€395.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 10,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/02/2026",
+  "endDate" : "01/03/2026",
+  "price" : "€395.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 9,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/02/2026",
+  "endDate" : "01/03/2026",
+  "price" : "€324.86",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 9,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/02/2026",
+  "endDate" : "01/03/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 9,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/02/2026",
+  "endDate" : "22/02/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 8,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/02/2026",
+  "endDate" : "22/02/2026",
+  "price" : "€395.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 8,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/02/2026",
+  "endDate" : "22/02/2026",
+  "price" : "€322.46",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 8,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/02/2026",
+  "endDate" : "15/02/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 7,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/02/2026",
+  "endDate" : "15/02/2026",
+  "price" : "€318.90",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 7,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/02/2026",
+  "endDate" : "15/02/2026",
+  "price" : "€395.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 7,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/02/2026",
+  "endDate" : "08/02/2026",
+  "price" : "€317.67",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 6,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/02/2026",
+  "endDate" : "08/02/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 6,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/02/2026",
+  "endDate" : "08/02/2026",
+  "price" : "€395.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 6,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "26/01/2026",
+  "endDate" : "01/02/2026",
+  "price" : "€516.28",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 5,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "26/01/2026",
+  "endDate" : "01/02/2026",
+  "price" : "€310.85",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 5,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "26/01/2026",
+  "endDate" : "01/02/2026",
+  "price" : "€395.39",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 5,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "19/01/2026",
+  "endDate" : "25/01/2026",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 4,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "19/01/2026",
+  "endDate" : "25/01/2026",
+  "price" : "€306.43",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 4,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "19/01/2026",
+  "endDate" : "25/01/2026",
+  "price" : "€394.75",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 4,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "12/01/2026",
+  "endDate" : "18/01/2026",
+  "price" : "€303.30",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 3,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "12/01/2026",
+  "endDate" : "18/01/2026",
+  "price" : "€395.39",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 3,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "12/01/2026",
+  "endDate" : "18/01/2026",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 3,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "05/01/2026",
+  "endDate" : "11/01/2026",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 2,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "05/01/2026",
+  "endDate" : "11/01/2026",
+  "price" : "€303.30",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 2,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "05/01/2026",
+  "endDate" : "11/01/2026",
+  "price" : "€395.39",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 2,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/12/2025",
+  "endDate" : "04/01/2026",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 53,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/12/2025",
+  "endDate" : "04/01/2026",
+  "price" : "€305.63",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 53,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/12/2025",
+  "endDate" : "04/01/2026",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2026,
+  "weekNumber" : 1,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/12/2025",
+  "endDate" : "04/01/2026",
+  "price" : "€305.63",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2026,
+  "weekNumber" : 1,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/12/2025",
+  "endDate" : "04/01/2026",
+  "price" : "€394.91",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 53,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/12/2025",
+  "endDate" : "04/01/2026",
+  "price" : "€394.91",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2026,
+  "weekNumber" : 1,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "22/12/2025",
+  "endDate" : "28/12/2025",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 52,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "22/12/2025",
+  "endDate" : "28/12/2025",
+  "price" : "€306.00",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 52,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "22/12/2025",
+  "endDate" : "28/12/2025",
+  "price" : "€394.91",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 52,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "15/12/2025",
+  "endDate" : "21/12/2025",
+  "price" : "€394.91",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 51,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "15/12/2025",
+  "endDate" : "21/12/2025",
+  "price" : "€306.00",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 51,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "15/12/2025",
+  "endDate" : "21/12/2025",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 51,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "08/12/2025",
+  "endDate" : "14/12/2025",
+  "price" : "€394.91",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 50,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "08/12/2025",
+  "endDate" : "14/12/2025",
+  "price" : "€306.00",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 50,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "08/12/2025",
+  "endDate" : "14/12/2025",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 50,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "01/12/2025",
+  "endDate" : "07/12/2025",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 49,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "01/12/2025",
+  "endDate" : "07/12/2025",
+  "price" : "€392.40",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 49,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "01/12/2025",
+  "endDate" : "07/12/2025",
+  "price" : "€306.00",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 49,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/11/2025",
+  "endDate" : "30/11/2025",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 48,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/11/2025",
+  "endDate" : "30/11/2025",
+  "price" : "€394.91",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 48,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/11/2025",
+  "endDate" : "30/11/2025",
+  "price" : "€305.63",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 48,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/11/2025",
+  "endDate" : "23/11/2025",
+  "price" : "€394.91",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 47,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/11/2025",
+  "endDate" : "23/11/2025",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 47,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/11/2025",
+  "endDate" : "23/11/2025",
+  "price" : "€305.63",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 47,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/11/2025",
+  "endDate" : "16/11/2025",
+  "price" : "€302.74",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 46,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/11/2025",
+  "endDate" : "16/11/2025",
+  "price" : "€394.61",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 46,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/11/2025",
+  "endDate" : "16/11/2025",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 46,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/11/2025",
+  "endDate" : "09/11/2025",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 45,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/11/2025",
+  "endDate" : "09/11/2025",
+  "price" : "€302.47",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 45,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/11/2025",
+  "endDate" : "09/11/2025",
+  "price" : "€394.61",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 45,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/10/2025",
+  "endDate" : "02/11/2025",
+  "price" : "€300.71",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 44,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/10/2025",
+  "endDate" : "02/11/2025",
+  "price" : "€515.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 44,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/10/2025",
+  "endDate" : "02/11/2025",
+  "price" : "€393.82",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 44,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/10/2025",
+  "endDate" : "26/10/2025",
+  "price" : "€393.02",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 43,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/10/2025",
+  "endDate" : "26/10/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 43,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/10/2025",
+  "endDate" : "26/10/2025",
+  "price" : "€300.71",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 43,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "13/10/2025",
+  "endDate" : "19/10/2025",
+  "price" : "€292.36",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 42,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "13/10/2025",
+  "endDate" : "19/10/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 42,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "13/10/2025",
+  "endDate" : "19/10/2025",
+  "price" : "€384.55",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 42,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/10/2025",
+  "endDate" : "12/10/2025",
+  "price" : "€384.55",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 41,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/10/2025",
+  "endDate" : "12/10/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 41,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/10/2025",
+  "endDate" : "12/10/2025",
+  "price" : "€284.67",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 41,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/09/2025",
+  "endDate" : "05/10/2025",
+  "price" : "€384.55",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 40,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/09/2025",
+  "endDate" : "05/10/2025",
+  "price" : "€278.71",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 40,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "29/09/2025",
+  "endDate" : "05/10/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 40,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "22/09/2025",
+  "endDate" : "28/09/2025",
+  "price" : "€384.55",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 39,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "22/09/2025",
+  "endDate" : "28/09/2025",
+  "price" : "€273.19",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 39,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "22/09/2025",
+  "endDate" : "28/09/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 39,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "15/09/2025",
+  "endDate" : "21/09/2025",
+  "price" : "€384.55",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 38,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "15/09/2025",
+  "endDate" : "21/09/2025",
+  "price" : "€273.19",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 38,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "15/09/2025",
+  "endDate" : "21/09/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 38,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "08/09/2025",
+  "endDate" : "14/09/2025",
+  "price" : "€384.39",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 37,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "08/09/2025",
+  "endDate" : "14/09/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 37,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "08/09/2025",
+  "endDate" : "14/09/2025",
+  "price" : "€271.59",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 37,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "01/09/2025",
+  "endDate" : "07/09/2025",
+  "price" : "€268.03",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 36,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "01/09/2025",
+  "endDate" : "07/09/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 36,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "01/09/2025",
+  "endDate" : "07/09/2025",
+  "price" : "€381.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 36,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "25/08/2025",
+  "endDate" : "31/08/2025",
+  "price" : "€267.23",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 35,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "25/08/2025",
+  "endDate" : "31/08/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 35,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "25/08/2025",
+  "endDate" : "31/08/2025",
+  "price" : "€381.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 35,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "18/08/2025",
+  "endDate" : "24/08/2025",
+  "price" : "€381.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 34,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "18/08/2025",
+  "endDate" : "24/08/2025",
+  "price" : "€263.67",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 34,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "18/08/2025",
+  "endDate" : "24/08/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 34,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "11/08/2025",
+  "endDate" : "17/08/2025",
+  "price" : "€381.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 33,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "11/08/2025",
+  "endDate" : "17/08/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 33,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "11/08/2025",
+  "endDate" : "17/08/2025",
+  "price" : "€259.67",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 33,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "04/08/2025",
+  "endDate" : "10/08/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 32,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "04/08/2025",
+  "endDate" : "10/08/2025",
+  "price" : "€258.87",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 32,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "04/08/2025",
+  "endDate" : "10/08/2025",
+  "price" : "€381.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 32,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "28/07/2025",
+  "endDate" : "03/08/2025",
+  "price" : "€258.87",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 31,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "28/07/2025",
+  "endDate" : "03/08/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 31,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "28/07/2025",
+  "endDate" : "03/08/2025",
+  "price" : "€381.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 31,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "21/07/2025",
+  "endDate" : "27/07/2025",
+  "price" : "€381.84",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 30,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "21/07/2025",
+  "endDate" : "27/07/2025",
+  "price" : "€258.87",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 30,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "21/07/2025",
+  "endDate" : "27/07/2025",
+  "price" : "€513.83",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 30,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/07/2025",
+  "endDate" : "20/07/2025",
+  "price" : "€262.93",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 29,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/07/2025",
+  "endDate" : "20/07/2025",
+  "price" : "€387.92",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 29,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/07/2025",
+  "endDate" : "20/07/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 29,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/07/2025",
+  "endDate" : "13/07/2025",
+  "price" : "€387.92",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 28,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/07/2025",
+  "endDate" : "13/07/2025",
+  "price" : "€264.10",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 28,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/07/2025",
+  "endDate" : "13/07/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 28,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "30/06/2025",
+  "endDate" : "06/07/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 27,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "30/06/2025",
+  "endDate" : "06/07/2025",
+  "price" : "€271.65",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 27,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "30/06/2025",
+  "endDate" : "06/07/2025",
+  "price" : "€387.92",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 27,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/06/2025",
+  "endDate" : "29/06/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 26,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/06/2025",
+  "endDate" : "29/06/2025",
+  "price" : "€387.92",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 26,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "23/06/2025",
+  "endDate" : "29/06/2025",
+  "price" : "€276.08",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 26,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/06/2025",
+  "endDate" : "22/06/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 25,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/06/2025",
+  "endDate" : "22/06/2025",
+  "price" : "€276.08",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 25,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "16/06/2025",
+  "endDate" : "22/06/2025",
+  "price" : "€387.92",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 25,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/06/2025",
+  "endDate" : "15/06/2025",
+  "price" : "€387.92",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 24,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/06/2025",
+  "endDate" : "15/06/2025",
+  "price" : "€276.08",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 24,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "09/06/2025",
+  "endDate" : "15/06/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 24,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/06/2025",
+  "endDate" : "08/06/2025",
+  "price" : "€276.45",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 23,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/06/2025",
+  "endDate" : "08/06/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 23,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "02/06/2025",
+  "endDate" : "08/06/2025",
+  "price" : "€387.92",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 23,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "26/05/2025",
+  "endDate" : "01/06/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 22,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "26/05/2025",
+  "endDate" : "01/06/2025",
+  "price" : "€387.04",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 22,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "26/05/2025",
+  "endDate" : "01/06/2025",
+  "price" : "€277.18",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 22,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "19/05/2025",
+  "endDate" : "25/05/2025",
+  "price" : "€277.18",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 21,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "19/05/2025",
+  "endDate" : "25/05/2025",
+  "price" : "€402.98",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 21,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "19/05/2025",
+  "endDate" : "25/05/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 21,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "12/05/2025",
+  "endDate" : "18/05/2025",
+  "price" : "€284.43",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 20,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "12/05/2025",
+  "endDate" : "18/05/2025",
+  "price" : "€402.98",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 20,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "12/05/2025",
+  "endDate" : "18/05/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 20,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "05/05/2025",
+  "endDate" : "11/05/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 19,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "05/05/2025",
+  "endDate" : "11/05/2025",
+  "price" : "€286.89",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 19,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "05/05/2025",
+  "endDate" : "11/05/2025",
+  "price" : "€402.98",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 19,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "28/04/2025",
+  "endDate" : "04/05/2025",
+  "price" : "€402.98",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 18,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "28/04/2025",
+  "endDate" : "04/05/2025",
+  "price" : "€513.99",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 18,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "28/04/2025",
+  "endDate" : "04/05/2025",
+  "price" : "€296.60",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 18,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "21/04/2025",
+  "endDate" : "27/04/2025",
+  "price" : "€298.07",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 17,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "21/04/2025",
+  "endDate" : "27/04/2025",
+  "price" : "€402.98",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 17,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "21/04/2025",
+  "endDate" : "27/04/2025",
+  "price" : "€516.05",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 17,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/04/2025",
+  "endDate" : "20/04/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 16,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/04/2025",
+  "endDate" : "20/04/2025",
+  "price" : "€305.63",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 16,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "14/04/2025",
+  "endDate" : "20/04/2025",
+  "price" : "€402.98",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 16,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/04/2025",
+  "endDate" : "13/04/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 15,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/04/2025",
+  "endDate" : "13/04/2025",
+  "price" : "€307.57",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 15,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "07/04/2025",
+  "endDate" : "13/04/2025",
+  "price" : "€402.98",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 15,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "31/03/2025",
+  "endDate" : "06/04/2025",
+  "price" : "€402.98",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 14,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "31/03/2025",
+  "endDate" : "06/04/2025",
+  "price" : "€307.23",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 14,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "31/03/2025",
+  "endDate" : "06/04/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 14,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/03/2025",
+  "endDate" : "30/03/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 13,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/03/2025",
+  "endDate" : "30/03/2025",
+  "price" : "€307.23",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 13,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/03/2025",
+  "endDate" : "30/03/2025",
+  "price" : "€404.31",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 13,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/03/2025",
+  "endDate" : "23/03/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 12,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/03/2025",
+  "endDate" : "23/03/2025",
+  "price" : "€389.51",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 12,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/03/2025",
+  "endDate" : "23/03/2025",
+  "price" : "€307.23",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 12,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/03/2025",
+  "endDate" : "16/03/2025",
+  "price" : "€389.17",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 11,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/03/2025",
+  "endDate" : "16/03/2025",
+  "price" : "€307.23",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 11,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/03/2025",
+  "endDate" : "16/03/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 11,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/03/2025",
+  "endDate" : "09/03/2025",
+  "price" : "€306.36",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 10,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/03/2025",
+  "endDate" : "09/03/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 10,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/03/2025",
+  "endDate" : "09/03/2025",
+  "price" : "€389.17",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 10,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/02/2025",
+  "endDate" : "02/03/2025",
+  "price" : "€389.17",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 9,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/02/2025",
+  "endDate" : "02/03/2025",
+  "price" : "€302.87",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 9,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "24/02/2025",
+  "endDate" : "02/03/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 9,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/02/2025",
+  "endDate" : "23/02/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 8,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/02/2025",
+  "endDate" : "23/02/2025",
+  "price" : "€387.57",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 8,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "17/02/2025",
+  "endDate" : "23/02/2025",
+  "price" : "€283.33",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 8,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/02/2025",
+  "endDate" : "16/02/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 7,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/02/2025",
+  "endDate" : "16/02/2025",
+  "price" : "€387.57",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 7,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "10/02/2025",
+  "endDate" : "16/02/2025",
+  "price" : "€270.92",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 7,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/02/2025",
+  "endDate" : "09/02/2025",
+  "price" : "€386.93",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 6,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/02/2025",
+  "endDate" : "09/02/2025",
+  "price" : "€252.92",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 6,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "03/02/2025",
+  "endDate" : "09/02/2025",
+  "price" : "€519.77",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 6,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/01/2025",
+  "endDate" : "02/02/2025",
+  "price" : "€383.25",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 5,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/01/2025",
+  "endDate" : "02/02/2025",
+  "price" : "€513.31",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 5,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "27/01/2025",
+  "endDate" : "02/02/2025",
+  "price" : "€240.94",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 5,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/01/2025",
+  "endDate" : "26/01/2025",
+  "price" : "€513.31",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 4,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/01/2025",
+  "endDate" : "26/01/2025",
+  "price" : "€234.18",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 4,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "20/01/2025",
+  "endDate" : "26/01/2025",
+  "price" : "€383.25",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 4,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "13/01/2025",
+  "endDate" : "19/01/2025",
+  "price" : "€513.31",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 3,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "13/01/2025",
+  "endDate" : "19/01/2025",
+  "price" : "€230.12",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 3,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "13/01/2025",
+  "endDate" : "19/01/2025",
+  "price" : "€383.25",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 3,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/01/2025",
+  "endDate" : "12/01/2025",
+  "price" : "€384.56",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Free range",
+  "marketingYear" : 2025,
+  "weekNumber" : 2,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/01/2025",
+  "endDate" : "12/01/2025",
+  "price" : "€513.31",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Organic",
+  "marketingYear" : 2025,
+  "weekNumber" : 2,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+}, {
+  "beginDate" : "06/01/2025",
+  "endDate" : "12/01/2025",
+  "price" : "€230.12",
+  "unit" : "€/100Kg",
+  "farmingMethod" : "Barn",
+  "marketingYear" : 2025,
+  "weekNumber" : 2,
+  "memberStateCode" : "DE",
+  "memberStateName" : "Germany"
+} ]
