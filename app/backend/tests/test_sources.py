@@ -313,3 +313,42 @@ def test_polite_client_retry_after_and_error(store, settings):
 def test_not_modified_is_module_singleton():
     # VEZG & Co. vergleichen per `is NOT_MODIFIED`
     assert NOT_MODIFIED is not None
+
+
+def test_eu_refresh_falls_back_to_short_window(settings, store):
+    from preiswacht.sources.eu_agridata import _date_range, refresh
+
+    full_starts = {_date_range(3 * 366)[0], _date_range(6 * 366)[0]}
+    payloads = {
+        "cereal": load_json("eu_cereal_de.json"),
+        "pigmeat": load_json("eu_pig_de.json"),
+        "poultry/egg": load_json("eu_poultry-egg-prices-memberStateCodes-DE-b.json"),
+        "dairy": load_json("eu_dairy-prices-memberStateCodes-DE-beginDa.json"),
+        "rawMilk": load_json("eu_rawMilk-prices-memberStateCodes-DE-begin.json"),
+        "fertiliser": load_json("eu_fertiliser-prices-years-2024-years-2025-.json"),
+    }
+
+    class FakeClient:
+        def __init__(self):
+            self.calls = []
+
+        def get_json(self, url, use_cache=True, timeout=None):
+            self.calls.append(url)
+            assert timeout == 20
+            if any(f"beginDate={d}" in url for d in full_starts):
+                raise SourceError("HTTP 500")
+            for key, payload in payloads.items():
+                if key in url:
+                    return payload, False
+            raise SourceError("unerwartete URL: " + url)
+
+    fc = FakeClient()
+    res = refresh(settings, store, fc)
+    assert res["errors"] == []
+    assert res["count"] > 1000
+    assert len(fc.calls) == 11  # 5 Fehlversuche + 5 Fallbacks (365 Tage) + Dünger
+    assert sum(1 for u in fc.calls if "fertiliser/prices?years=" in u) == 1
+    counts = store.counts()
+    assert counts["series"] > 50
+    # Vollständiger Lauf gilt als abgeschlossen, wenn keine Fehler auftraten
+    assert store.get_meta("eu_full_at")

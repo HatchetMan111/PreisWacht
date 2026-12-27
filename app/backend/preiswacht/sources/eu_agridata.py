@@ -307,24 +307,42 @@ def refresh(settings: Settings, store: Store, client: PoliteClient, *, full: boo
     full_at = int(store.get_meta("eu_full_at", "0") or 0)
     do_full = full or (time.time() - full_at > 30 * 86400)
     if do_full:
-        weekly_days, monthly_days = 4 * 366, 6 * 366
+        weekly_days, monthly_days = 3 * 366, 6 * 366
     else:
         weekly_days, monthly_days = 120, 400
     w_start, w_end = _date_range(weekly_days)
     m_start, m_end = _date_range(monthly_days)
+    fb_start, fb_end = _date_range(365)
+    c = "memberStateCodes=DE"
 
+    # (Name, URL, Fallback-URL bei Fehlern mit großem Zeitraum, Parser)
     jobs = [
-        ("cereal", f"{API_BASE}/cereal/prices?memberStateCodes=DE&beginDate={w_start}&endDate={w_end}", parse_cereal),
-        ("pigmeat", f"{API_BASE}/pigmeat/prices?memberStateCodes=DE&beginDate={w_start}&endDate={w_end}", parse_pigmeat),
-        ("eggs", f"{API_BASE}/poultry/egg/prices?memberStateCodes=DE&beginDate={w_start}&endDate={w_end}", parse_eggs),
-        ("dairy", f"{API_BASE}/dairy/prices?memberStateCodes=DE&beginDate={w_start}&endDate={w_end}", parse_dairy),
-        ("rawMilk", f"{API_BASE}/rawMilk/prices?memberStateCodes=DE&beginDate={m_start}&endDate={m_end}", parse_raw_milk),
-        ("fertiliser", f"{API_BASE}/fertiliser/prices?years=2023&years=2024&years=2025&years=2026", parse_fertiliser),
+        ("cereal", f"{API_BASE}/cereal/prices?{c}&beginDate={w_start}&endDate={w_end}",
+         f"{API_BASE}/cereal/prices?{c}&beginDate={fb_start}&endDate={fb_end}", parse_cereal),
+        ("pigmeat", f"{API_BASE}/pigmeat/prices?{c}&beginDate={w_start}&endDate={w_end}",
+         f"{API_BASE}/pigmeat/prices?{c}&beginDate={fb_start}&endDate={fb_end}", parse_pigmeat),
+        ("eggs", f"{API_BASE}/poultry/egg/prices?{c}&beginDate={w_start}&endDate={w_end}",
+         f"{API_BASE}/poultry/egg/prices?{c}&beginDate={fb_start}&endDate={fb_end}", parse_eggs),
+        ("dairy", f"{API_BASE}/dairy/prices?{c}&beginDate={w_start}&endDate={w_end}",
+         f"{API_BASE}/dairy/prices?{c}&beginDate={fb_start}&endDate={fb_end}", parse_dairy),
+        ("rawMilk", f"{API_BASE}/rawMilk/prices?{c}&beginDate={m_start}&endDate={m_end}",
+         f"{API_BASE}/rawMilk/prices?{c}&beginDate={fb_start}&endDate={fb_end}", parse_raw_milk),
+        ("fertiliser", f"{API_BASE}/fertiliser/prices?years=2023&years=2024&years=2025&years=2026",
+         None, parse_fertiliser),
     ]
     ok_jobs = 0
-    for name, url, parser in jobs:
+    for name, url, fallback_url, parser in jobs:
         try:
-            data, not_modified = client.get_json(url, use_cache=True)
+            try:
+                data, not_modified = client.get_json(url, use_cache=True, timeout=20)
+            except SourceError as first_exc:
+                if not fallback_url:
+                    raise
+                # Die EU-API liefert bei großen Zeiträumen sporadisch HTTP 500 oder hängt;
+                # dann mit dem letzten Jahr weiterversuchen, statt das Produkt zu verlieren.
+                logger.warning("EU-Agridata %s: großer Zeitraum fehlgeschlagen (%s) – versuche 365 Tage",
+                               name, first_exc)
+                data, not_modified = client.get_json(fallback_url, use_cache=True, timeout=20)
             if not_modified or data is None:
                 ok_jobs += 1
                 continue
@@ -341,6 +359,6 @@ def refresh(settings: Settings, store: Store, client: PoliteClient, *, full: boo
     store.refresh_latest()
     if ok_jobs == 0:
         raise SourceError("EU-Agridata: kein Endpunkt erfolgreich")
-    if do_full:
+    if do_full and not errors:
         store.set_meta("eu_full_at", str(int(time.time())))
     return {"count": count, "errors": errors}

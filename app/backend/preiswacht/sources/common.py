@@ -60,7 +60,8 @@ class PoliteClient:
         if self.settings.fetch_delay > 0:
             self.sleep(self.settings.fetch_delay)
 
-    def get(self, url: str, *, use_cache: bool = True, headers: dict | None = None) -> httpx.Response | object:
+    def get(self, url: str, *, use_cache: bool = True, headers: dict | None = None,
+            timeout: float | None = None) -> httpx.Response | object:
         hdrs = dict(headers or {})
         if use_cache:
             cached = self.store.http_cache_get(url)
@@ -72,7 +73,10 @@ class PoliteClient:
         last_exc: Exception | None = None
         for attempt in range(4):
             try:
-                resp = self.http.get(url, headers=hdrs)
+                if timeout is not None:
+                    resp = self.http.get(url, headers=hdrs, timeout=timeout)
+                else:
+                    resp = self.http.get(url, headers=hdrs)
                 self.requests += 1
             except httpx.HTTPError as exc:
                 last_exc = exc
@@ -99,9 +103,9 @@ class PoliteClient:
             raise SourceError(f"HTTP {resp.status_code} bei {url}")
         raise SourceError(f"Abruf fehlgeschlagen: {url} ({last_exc or 'HTTP-Fehler'})")
 
-    def get_json(self, url: str, *, use_cache: bool = True) -> tuple[Any, bool]:
+    def get_json(self, url: str, *, use_cache: bool = True, timeout: float | None = None) -> tuple[Any, bool]:
         """Liefert (data, not_modified). Bei 304 ist data None und not_modified True."""
-        result = self.get(url, use_cache=use_cache, headers={"Accept": "application/json"})
+        result = self.get(url, use_cache=use_cache, headers={"Accept": "application/json"}, timeout=timeout)
         if result is NOT_MODIFIED:
             return None, True
         try:
@@ -109,8 +113,8 @@ class PoliteClient:
         except (json.JSONDecodeError, ValueError) as exc:
             raise SourceError(f"Ungültiges JSON von {url}: {exc}") from exc
 
-    def get_bytes(self, url: str, *, use_cache: bool = True) -> tuple[bytes | None, bool]:
-        result = self.get(url, use_cache=use_cache)
+    def get_bytes(self, url: str, *, use_cache: bool = True, timeout: float | None = None) -> tuple[bytes | None, bool]:
+        result = self.get(url, use_cache=use_cache, timeout=timeout)
         if result is NOT_MODIFIED:
             return None, True
         return result.content, False
