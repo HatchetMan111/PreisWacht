@@ -332,7 +332,15 @@ def main() -> int:
                 offline_text = pg.evaluate("() => (document.body && document.body.innerText || '').trim()")
                 check("Offline-Reload zeigt App-Shell", "PreisWacht" in offline_text and len(offline_text) > 200, offline_text[:80])
                 check("Offline: Banner 'Offline' sichtbar", "Offline" in offline_text)
-                check("Offline: zwischengespeicherte Preise sichtbar (Weizen)", "Weizen" in offline_text)
+                cached = pg.evaluate("""() => {
+                    const card = [...document.querySelectorAll('.kpi-card')].find((c) => (c.innerText || '').includes('Weizen'));
+                    if (!card) return null;
+                    const v = card.querySelector('.value-num');
+                    const s = card.querySelector('.kpi-sub');
+                    return { value: v ? v.textContent.trim() : '', sub: s ? s.textContent.trim() : '' };
+                }""")
+                check("Offline: zwischengespeicherter Weizen-Preis sichtbar", bool(cached and cached["value"] and "," in cached["value"] and "EU-Preismeldungen" in cached["sub"]), str(cached))
+                pg.wait_for_timeout(300)
                 pg.screenshot(path=str(shots / "offline-390.png"))
             except Exception as e:  # noqa: BLE001
                 check("Offline-Reload zeigt App-Shell", False, str(e))

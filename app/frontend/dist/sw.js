@@ -1,5 +1,5 @@
 /* PreisWacht Service Worker – automatisch erzeugt */
-const VERSION = "pw-1798410097172";
+const VERSION = "pw-1798414524682";
 const PRECACHE = ["/assets/index-CgyuPBzE.js","/assets/index-y_l25MtA.css","/favicon.svg","/icons/apple-touch-icon-180.png","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/index.html","/manifest.webmanifest"];
 const API_CACHE = "pw-api-v1";
 
@@ -27,7 +27,7 @@ async function networkFirstApi(request) {
     const response = await fetch(request);
     if (response && response.ok) {
       const cache = await caches.open(API_CACHE);
-      cache.put(request, response.clone());
+      await cache.put(request, response.clone());
     }
     return response;
   } catch (err) {
@@ -61,7 +61,7 @@ self.addEventListener("fetch", (event) => {
         const response = await fetch(request);
         if (response && response.ok) {
           const cache = await caches.open(VERSION);
-          cache.put("/index.html", response.clone());
+          await cache.put("/index.html", response.clone());
         }
         return response;
       } catch (err) {
@@ -78,7 +78,7 @@ self.addEventListener("fetch", (event) => {
     if (cached) return cached;
     try {
       const response = await fetch(request);
-      if (response && response.ok) cache.put(request, response.clone());
+      if (response && response.ok) await cache.put(request, response.clone());
       return response;
     } catch (err) {
       return new Response("", { status: 503 });

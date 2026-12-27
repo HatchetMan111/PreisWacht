@@ -54,7 +54,7 @@ async function networkFirstApi(request) {
     const response = await fetch(request);
     if (response && response.ok) {
       const cache = await caches.open(API_CACHE);
-      cache.put(request, response.clone());
+      await cache.put(request, response.clone());
     }
     return response;
   } catch (err) {
@@ -88,7 +88,7 @@ self.addEventListener("fetch", (event) => {
         const response = await fetch(request);
         if (response && response.ok) {
           const cache = await caches.open(VERSION);
-          cache.put("/index.html", response.clone());
+          await cache.put("/index.html", response.clone());
         }
         return response;
       } catch (err) {
@@ -105,7 +105,7 @@ self.addEventListener("fetch", (event) => {
     if (cached) return cached;
     try {
       const response = await fetch(request);
-      if (response && response.ok) cache.put(request, response.clone());
+      if (response && response.ok) await cache.put(request, response.clone());
       return response;
     } catch (err) {
       return new Response("", { status: 503 });

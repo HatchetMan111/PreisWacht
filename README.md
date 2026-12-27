@@ -109,7 +109,7 @@ Das Update ersetzt Backend, Frontend und `data/outlook.json`, behält aber `/var
 
 - **Keine Anlage- oder Handelsberatung.** Prognosen sind statistische Schätzungen (saisonale Muster, Backtest-Filter) und sagen keine Ernten, Wetterlagen, Politik oder Tierseuchen voraus. Der Langfrist-Ausblick ist eine kuratierte Zusammenfassung offizieller Projektionen.
 - **Bewusst API-first:** agrarheute, agri.markets, proplanta & Co. werden nicht gescrapt. Nicht enthalten sind daher kostenpflichtige Börsen-/Analyseplattformen und Prognosen, die nur auf deren Websites stehen; Husfarm-Prognosen decken laut API 1–12 Wochen bzw. 1–3 Monate ab.
-- **Erstabruf dauert 1–3 Minuten** (ca. 110 höfliche Einzelabrufe mit Pausen). Der Installer lädt die Daten vor dem Servicestart; danach aktualisiert der eingebaute Scheduler im Hintergrund. Bis der erste Abruf fertig ist, meldet `/health` `ready: false`.
+- **Erstabruf dauert 3–8 Minuten** (ca. 110 höfliche Einzelabrufe mit Pausen; Husfarm-Historien sind der größte Posten). Der Installer lädt die Daten vor dem Servicestart; danach aktualisiert der eingebaute Scheduler im Hintergrund. Bis der erste Abruf fertig ist, meldet `/health` `ready: false`.
 - **Kein Login** (bewusst, v1): Die Oberfläche ist schreibgeschützt und nur zum Lesen gedacht. Nur im vertrauenswürdigen LAN betreiben oder per Reverse Proxy mit Authentifizierung absichern.
 - **Husfarm-Drosselung:** Bei zu schnellen Abrufen antwortet Husfarm mit 429/503 und `Retry-After`; der Client wartet sequenziell (0,7 s), nutzt ETag/If-Modified-Since und wiederholt mit Backoff.
 - **Weltmarktpreise** sind USD-Notierungen der Weltbank ohne Umrechnung in EUR.
@@ -157,19 +157,30 @@ PreisWacht-Proxmox/
 
 | Prüfung | Ergebnis |
 |---|---|
-| `pytest` (Backend, offline mit Fixtures) | **91 passed** |
+| `pytest` (Backend, offline mit Fixtures) | **92 passed** |
 | `bash -n` + `shellcheck -S warning` (Installer, Harness) | **0 Fehler** |
 | Mock-PVE-Harness (`bash harness/run.sh`) | **200 passed / 0 failed** |
-| Playwright-UI-Check (`harness/ui_check.py`, 7 Routen × 320–1920 px, PWA, Offline) | **217 passed / 0 failed** (6 Hinweise: kleine Inline-Textlinks) |
-| Live-Test auf ProxSmartHome (10.120.1.11) | _wird nach dem Live-Test ergänzt_ |
+| Playwright-UI-Check (`harness/ui_check.py`, 7 Routen × 320–1920 px, PWA, Offline) | **217 passed / 0 failed / 0 Hinweise** (lokal und live) |
+| Live-Test auf ProxSmartHome (10.120.1.11) | **grün** – siehe unten |
 
 ### Community-Scripts-Check (Phase 1)
 
 Am 27.12.2026 geprüft: `community-scripts/ProxmoxVE` enthält kein Agrarpreis-/Preisvergleichs-Dashboard. Der einzige Treffer zum Thema Preise ist `ct/pricebuddy.sh` (Preisvergleichs-Tool für Produkte, andere App). Daher eigener Installer nach Community-Scripts-Vorbild.
 
-### Live-Test
+### Live-Test auf ProxSmartHome
 
-_wird nach dem Live-Test auf ProxSmartHome mit Datum, Commit, CT-ID, IP, Reboot-/Update-Ergebnis und UI/PWA-/Offline-Nachweis ergänzt._
+**Real auf Proxmox VE 9.1.1 getestet (27.–28.12.2026, ProxSmartHome 10.120.1.11):**
+
+- **Frischer Install** über den veröffentlichten One-Liner (`raw.githubusercontent.com/HatchetMan111/PreisWacht/main/install/preiswacht.sh`, Raw-URL 200, SHA-256 geprüft) mit `-- --non-interactive --id 133 --storage local-lvm --rootfs 4` → **Exit 0**.
+  - `--storage local-lvm` war nötig, weil `local` nur ~3,6 GB frei hatte und der Thin-Pool `local-lvm` (94 % belegt) die automatische 25-%-Reserve-Regel nicht erfüllt; die explizite Wahl umgeht die Reserveprüfung bewusst.
+- **CT 133 `preiswacht` @ `10.120.1.201:8850`** (DHCP), Debian-13-Template, `unprivileged: 1`, `onboot: 1`, `rootfs: local-lvm,size=4G`, `features: nesting=1,keyctl=1`; `pct config` und `--status` geprüft.
+- **Erststart:** Husfarm-Historien luden im Installer-Skript ~4,5 Minuten (173.943 Beobachtungen); danach startete der Dienst, der Scheduler lud EU-Agridata, VEZG und World Bank nach. Endstand: **1.245 Serien, 115 Produkte, 193.052 Beobachtungen, 75 Prognosen**, Quellen alle `ok` (Husfarm 173.943 · EU-Agridata 8.103 · VEZG 5 · World Bank 12.249). `/health` = HTTP 200, `ready: true`.
+- **Reboot-Test:** `pct reboot 133` → Uptime 29 s, `systemctl is-active preiswacht` = `active`, HTTP 200, IP unverändert `10.120.1.201`, Datenbestand unverändert.
+- **Update-Test:** derselbe veröffentlichte One-Liner mit `-- --update` → **Exit 0** (nach zwei Fixes erneut ausgeführt: Scheduler-Retry/Logging `195775e`, EU-Agridata-Fallback `74f1a7e`). Daten und Konfiguration blieben erhalten (gleiche Serien-/Beobachtungszahlen vor/nach Update, eigene Variablen in `.env.runtime` erhalten), Service und HTTP danach grün.
+- **UI-Check live:** `python3 harness/ui_check.py --base http://10.120.1.201:8850 --localhost-base <SSH-Tunnel> --save-previews docs` → **217 passed / 0 failed / 0 Hinweise** über 7 Routen, Mobile 320/360/375/390/414/430 px, Tablet 768 px, Desktop 1024/1280/1440/1920 px; keine Konsolenfehler, keine 404-Antworten, Interaktionen (Suche, Kategorie-Chip, Zeitraumwechsel, Theme-Umschalter) geprüft; Screenshots bei 320/390/768/1440 angesehen.
+- **PWA live:** `/manifest.webmanifest`, `/sw.js`, Icons 192/512/maskable und Apple-Touch-Icon liefern HTTP 200 mit korrekten Content-Types; Service Worker über `http://localhost:18850` (SSH-Tunnel) registriert und aktiv.
+- **Offline live (SSH-Tunnel, `set_offline(True)`):** Reload zeigt App-Shell, Offline-Banner und den zwischengespeicherten Weizen-Preis inkl. Markt und Datum („EU-Preismeldungen Deutschland · 17.12.2026“); keine weiße Seite, keine Fake-Daten. Im LAN-HTTP-Modus (`http://<CT-IP>:8850`) funktionieren Manifest/Icons/iOS-Web-Clip, Chrome-Installierbarkeit und Service Worker benötigen HTTPS oder `localhost` (siehe Abschnitt PWA/Offline).
+- **Vorschaubilder** aus der Live-UI: `docs/preview.png` (1440×900) und `docs/preview-mobile.png` (390×844), im README oben eingebunden und mitgepusht.
 
 ## Lizenz
 
