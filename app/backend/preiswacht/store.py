@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
-from .util import normalize_unit
+from .util import eur_per_kg_from, normalize_unit
 
 SCHEMA_VERSION = 1
 
@@ -150,6 +150,55 @@ class Store:
                     con.execute("UPDATE series SET unit = ? WHERE id = ?", (unit, r["id"]))
                     changed += 1
             return changed
+
+    def get_fx_rates(self) -> dict[str, float]:
+        """EZB-Referenzkurse (Fremdwährung je 1 EUR) aus dem Meta-Speicher."""
+        data = self.get_meta_json("fx_rates") or {}
+        if isinstance(data, dict):
+            rates = data.get("rates") if isinstance(data.get("rates"), dict) else data
+            if isinstance(rates, dict):
+                return {str(k).upper(): v for k, v in rates.items() if isinstance(v, (int, float))}
+        return {}
+
+    def recompute_eur_per_kg(self, fx_rates: dict | None = None) -> int:
+        """Rechnet eur_per_kg für Fremdwährungs-Serien mit EZB-Kursen neu (idempotent)."""
+        rates = fx_rates if fx_rates is not None else self.get_fx_rates()
+        if not rates:
+            return 0
+        changed = 0
+        touched: list[int] = []
+        with self.conn() as con:
+            series_rows = con.execute(
+                "SELECT id, currency, unit, meta_json FROM series "
+                "WHERE currency IS NOT NULL AND UPPER(currency) != 'EUR'"
+            ).fetchall()
+            for sr in series_rows:
+                try:
+                    meta = json.loads(sr["meta_json"] or "{}")
+                except Exception:
+                    meta = {}
+                kg = meta.get("kg_per_unit")
+                obs = con.execute(
+                    "SELECT date, value, eur_per_kg FROM observations WHERE series_id = ?", (sr["id"],)
+                ).fetchall()
+                updates = []
+                for o in obs:
+                    if o["value"] is None:
+                        continue
+                    val = eur_per_kg_from(o["value"], sr["currency"], sr["unit"], kg, rates)
+                    if val is None:
+                        continue
+                    if o["eur_per_kg"] is None or abs(float(val) - float(o["eur_per_kg"])) > 1e-9:
+                        updates.append((val, sr["id"], o["date"]))
+                if updates:
+                    con.executemany(
+                        "UPDATE observations SET eur_per_kg = ? WHERE series_id = ? AND date = ?", updates
+                    )
+                    changed += len(updates)
+                    touched.append(int(sr["id"]))
+        if touched:
+            self.refresh_latest(touched)
+        return changed
 
     # ── Meta ────────────────────────────────────────────────────────────────
     def get_meta(self, key: str, default: str | None = None) -> str | None:
@@ -369,6 +418,28 @@ class Store:
         with self.conn() as con:
             rows = con.execute(q, params).fetchall()
         return [dict(r) for r in rows]
+
+    def get_observation_near(self, series_id: int, target_date: str, tolerance_days: int = 45) -> dict | None:
+        """Nächstgelegene Beobachtung um target_date (± tolerance_days) – für Vorjahresvergleiche."""
+        from datetime import date, timedelta
+
+        try:
+            target = date.fromisoformat(str(target_date)[:10])
+        except ValueError:
+            return None
+        start = (target - timedelta(days=tolerance_days)).isoformat()
+        end = (target + timedelta(days=tolerance_days)).isoformat()
+        with self.conn() as con:
+            rows = con.execute(
+                "SELECT date, value FROM observations WHERE series_id = ? AND value IS NOT NULL "
+                "AND date BETWEEN ? AND ? ORDER BY date",
+                (series_id, start, end),
+            ).fetchall()
+        if not rows:
+            return None
+        # nächstgelegenes Datum; bei Gleichstand das frühere
+        best = min(rows, key=lambda r: (abs((date.fromisoformat(r["date"]) - target).days), r["date"]))
+        return {"date": best["date"], "value": best["value"]}
 
     def count_observations(self, series_id: int) -> int:
         with self.conn() as con:

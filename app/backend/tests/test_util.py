@@ -89,6 +89,13 @@ def test_eur_per_kg_from():
     assert unit_mass_factor("EUR/t") == 0.001
     assert unit_mass_factor("EUR/kg SG") == 1.0
     assert unit_mass_factor("EUR/Stück") is None
+    # EZB-Umrechnung (Fremdwährung je 1 EUR)
+    assert eur_per_kg_from(610.0, "USD", "USD/t", fx_rates={"USD": 1.22}) == pytest.approx(0.5)
+    assert eur_per_kg_from(1.86, "CHF", "CHF/kg SG", fx_rates={"CHF": 0.93}) == pytest.approx(2.0)
+    assert eur_per_kg_from(32.0, "DKK", "DKK/Stück", kg_per_unit=25, fx_rates={"DKK": 7.46}) == pytest.approx(32 / 7.46 / 25, abs=1e-6)
+    assert eur_per_kg_from(610.0, "USD", "USD/t", fx_rates={"rates": {"USD": 1.22}}) == pytest.approx(0.5)
+    assert eur_per_kg_from(610.0, "USD", "USD/t") is None  # ohne Kurs keine Umrechnung
+    assert eur_per_kg_from(1.0, "XYZ", "XYZ/t", fx_rates={"USD": 1.22}) is None
 
 
 def test_month_number_and_period_date():

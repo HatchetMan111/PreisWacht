@@ -4,7 +4,7 @@ Repo: <https://github.com/HatchetMan111/PreisWacht>
 
 ![Vorschaubild der Web-UI von PreisWacht](docs/preview.png)
 
-Selbst gehostete Übersichtsseite für Agrarpreise: Getreide, Ölsaaten, Vieh und Fleisch, Milch und Eier, Dünger und Energie, Futtermittel, Obst und Gemüse, Lebensmittel – mit Verlauf, Veränderung, statistischen Prognosen und kuratiertem Langfrist-Ausblick. Alle Preise stammen aus offenen oder amtlichen Quellen (Husfarm, EU-Agri-food Data Portal, VEZG, World Bank Pink Sheet), jede Zahl nennt Quelle, Markt, Einheit und Meldetag. Ein One-Liner erstellt einen schlanken Debian-13-LXC und startet die App als systemd-Service.
+Selbst gehostete Übersichtsseite für Agrarpreise: Getreide, Ölsaaten, Vieh und Fleisch, Milch und Eier, Dünger und Energie, Futtermittel, Obst und Gemüse, Lebensmittel – mit Verlauf, Veränderung, Vorjahresvergleich, statistischen Prognosen und kuratiertem Langfrist-Ausblick. Alle Preise stammen aus offenen oder amtlichen Quellen (Husfarm, EU-Agri-food Data Portal, VEZG, World Bank Pink Sheet, EZB-Referenzkurse), jede Zahl nennt Quelle, Markt, Einheit und Meldetag. Ein One-Liner erstellt einen schlanken Debian-13-LXC und startet die App als systemd-Service.
 
 <details>
 <summary>Mobile Ansicht (390 × 844)</summary>
@@ -27,14 +27,14 @@ Mit Optionen direkt hinter dem schließenden Anführungszeichen:
 bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/PreisWacht/main/install/preiswacht.sh)" -- --id 230 --ip 10.120.1.50/24 --gateway 10.120.1.1
 ```
 
-Der Installer legt einen unprivilegierten Container mit Hostname `preiswacht` an, wählt automatisch ein Storage mit Platzreserve und ein Debian-13/12-Template für die Host-Architektur, installiert die App in eine Python-venv (kein Node nötig, das Frontend ist vorgebaut), lädt beim Erststart die Daten (Husfarm, EU-Agridata, VEZG, Weltbank), aktiviert den systemd-Service und prüft die Web-UI vom Host aus.
+Der Installer legt einen unprivilegierten Container mit Hostname `AgrarPreis` an, wählt automatisch ein Storage mit Platzreserve und ein Debian-13/12-Template für die Host-Architektur, installiert die App in eine Python-venv (kein Node nötig, das Frontend ist vorgebaut), lädt beim Erststart die Daten (EZB-Kurse, Husfarm, EU-Agridata, VEZG, Weltbank), aktiviert den systemd-Service und prüft die Web-UI vom Host aus.
 
 ### Optionen
 
 | Option | Bedeutung | Default |
 |---|---|---|
 | `--id ID` | Container-ID | nächste freie ID ab 200 |
-| `--hostname NAME` | CT-Hostname | `preiswacht` |
+| `--hostname NAME` | CT-Hostname | `AgrarPreis` |
 | `--port PORT` | Web-UI/API-Port | `8850` |
 | `--storage NAME` | Storage für das rootfs | automatisch (Thin-Pool mit Reserve bevorzugt) |
 | `--rootfs GB` | Disk-Größe | `4` |
@@ -68,12 +68,12 @@ Das Update ersetzt Backend, Frontend und `data/outlook.json`, behält aber `/var
 
 ## Funktionen
 
-- **Übersicht `/`:** acht Leitpreise als KPI-Karten mit Wert, Veränderung, Sparkline und Kurzbeschreibung (Weizen, Raps, Mais, Schlachtschwein, Ferkel, Milch, Calcium-Ammonium-Nitrat, Harnstoff), Kategorie-Boards mit allen Produkten (aufklappbar), Prognose- und Ausblick-Teaser.
-- **Alle Preise `/preise`:** durchsuchbare, nach Kategorie filterbare und sortierbare Tabelle (Desktop) bzw. Karten (Mobil) mit Wert, Einheit, Änderung, Markt, Meldetag, Quelle und Stale-Kennzeichnung; Favoriten (localStorage); CSV-Export (`/api/export.csv`, Semikolon-getrennt mit BOM).
-- **Produktdetail `/produkt/:slug`:** interaktiver Preisverlauf (1M/3M/1J/5J/Max) mit Tooltip, Prognosen mit 80-%-Band, alle Marktnotierungen des Produkts, Quellen- und Methodenhinweis. Reicht die Historie der Leitnotierung nicht (z. B. VEZG-Wochenpreis), wird automatisch eine aussagekräftige Verlaufsreihe als Chart gezeigt und das kenntlich gemacht.
+- **Übersicht `/`:** acht Leitpreise als KPI-Karten mit Wert, Veränderung, Vorjahresvergleich, Sparkline und Kurzbeschreibung (Weizen, Raps, Mais, Schlachtschwein, Ferkel, Milch, Calcium-Ammonium-Nitrat, Harnstoff), **Meine Preise** (Favoriten), Kategorie-Boards mit allen Produkten (aufklappbar), Prognose- und Ausblick-Teaser.
+- **Alle Preise `/preise`:** durchsuchbare, nach Kategorie filterbare und sortierbare Tabelle (Desktop) bzw. Karten (Mobil) mit Wert, Einheit, Änderung, **Vorjahr**, Markt, Meldetag, Quelle und Stale-Kennzeichnung; Favoriten (localStorage); **Terminmärkte-Filter**; CSV-Export (`/api/export.csv`, Semikolon-getrennt mit BOM).
+- **Produktdetail `/produkt/:slug`:** interaktiver Preisverlauf (1M/3M/1J/5J/Max) mit Tooltip, Prognosen mit 80-%-Band, Vorjahresvergleich, alle Marktnotierungen des Produkts mit **Terminmarkt-Kennzeichnung/Filter**, Quellen- und Methodenhinweis. Reicht die Historie der Leitnotierung nicht (z. B. VEZG-Wochenpreis), wird automatisch eine aussagekräftige Verlaufsreihe als Chart gezeigt und das kenntlich gemacht.
 - **Prognosen `/prognosen`:** alle verfügbaren Husfarm-Prognosen (wöchentlich 1–12 Wochen bzw. monatlich 1–3 Perioden) mit Bandbreite, erwarteter Veränderung, Backtest-Fehler (4/12 Wochen bzw. 1/3 Monate) und Methodenhinweis.
 - **Ausblick `/ausblick`:** kuratierte Langfristprojektionen (EU Agricultural Outlook 2026–2035, OECD-FAO Agricultural Outlook 2026–2035, Thünen-Baseline 2034, World Bank Commodity Markets Outlook Okt. 2026) mit Quelle, Stand und Kernaussagen.
-- **Quellen `/quellen`:** Quellenstatus, letzter erfolgreicher Abruf, Fehlerhinweise, Abrufprotokoll, Lizenzen/Attribution, Methodik und API-Übersicht.
+- **Quellen `/quellen`:** Quellenstatus (inkl. EZB-Referenzkurse mit Kurstag/Währungszahl), gespeicherter Datenbestand, Abrufprotokoll, Lizenzen/Attribution, Methodik und API-Übersicht.
 - **Design:** Hell/Dunkel-Umschalter, responsive 320–1920 px, Sidebar am Desktop, Bottom-Navigation am Smartphone, Tastaturfokus sichtbar.
 - **PWA:** Manifest, Icons 192/512/maskable, Apple-Touch-Icon, Service Worker mit App-Shell-Precache, API-GETs network-first mit Cache-Fallback (**teilweise offline**: letzter Stand mit Offline-Banner, keine erfundenen Daten).
 
@@ -100,6 +100,14 @@ Das Update ersetzt Backend, Frontend und `data/outlook.json`, behält aber `/var
 - **App-Rahmen:** Skip-Link „Zum Inhalt springen", `ErrorBoundary` mit verständlichem Fallback, sicheres URL-Decoding, Theme-Initialisierung vor dem ersten Rendern (kein Hell/Dunkel-Aufblitzen), Meta-Aktualisierung alle 5 Minuten und beim Tab-Wechsel, Offline-Pill zeigt „Offline".
 - **Barrierefreie Details:** sichtbarer Fokus für Chart/Skip-Link, `aria-busy` beim Laden, SR-only-Label der Sortierung.
 
+### Neues in v1.1.0 (29.12.2026)
+
+- **EZB-Währungsumrechnung:** Neue keylose Quelle `ecb_fx` lädt täglich die Euro-Referenzkurse (`eurofxref-daily.xml`) und rechnet USD-, CHF-, DKK- und weitere Fremdwährungsreihen in `EUR/kg`-Äquivalente um. Live sind damit 98 von 115 Produkten €/kg-vergleichbar; Reihen ohne Massebezug (m³, Stück ohne kg, Barrel, mmbtu, gal) bleiben bewusst ohne Äquivalent. Die Umrechnung läuft idempotent beim Start und nach jedem Quellenabruf.
+- **Vorjahresvergleich (YoY):** Für Produktlisten, KPI-Karten und das Produktdetail wird die nächstgelegene Beobachtung um den 1-Jahres-Stichtag (± 45 Tage) gesucht und `yoy_pct`/`yoy_value`/`yoy_date` ausgeliefert. In der Oberfläche: KPI-Karten, Sortierung/Spalte „Vorjahr“ in `/preise` und eine Vorjahres-Spalte in der Markttabelle des Produktdetails. Live haben 89 Produkte einen Vorjahreswert.
+- **Meine Preise (Favoriten):** Die auf `/preise` gemerkten Produkte (localStorage) erscheinen als eigene Karten mit Wert, Veränderung, Vorjahr, Markt und Datum direkt auf der Übersicht; Favoriten lassen sich dort per Stern wieder entfernen. Ohne Favoriten erklärt ein Hinweis den Weg dorthin.
+- **Terminmärkte:** EEX-, MATIF-, ICE- und CME-Kontrakte sind als `is_futures`/`exchange` gekennzeichnet. `/preise` hat einen eigenen Filter `Terminmärkte (8)` (`?futures=1`, teilbar), das Produktdetail filtert die Markttabelle auf Terminkontrakte und zeigt den Börsenplatz (z. B. MATIF) als Tag. Die API unterstützt `/api/products?futures=true`.
+- **LXC-Name:** Der Container heißt standardmäßig und dauerhaft **AgrarPreis** (Hostname inkl. `--hostname AgrarPreis`; Live-CT 133 entsprechend umbenannt). Dienst- und Benutzername `preiswacht` sowie die Datenpfade bleiben unverändert.
+
 ### API
 
 | Endpunkt | Inhalt |
@@ -107,8 +115,8 @@ Das Update ersetzt Backend, Frontend und `data/outlook.json`, behält aber `/var
 | `GET /health` | Status, Version, DB-Status, Datenmengen, Quellenstatus |
 | `GET /api/meta` | Version, Datenmengen, Quellenstatus, Prognose-Metadaten |
 | `GET /api/overview` | KPI-Karten (inkl. Sparklines), Kategorien, Teaser |
-| `GET /api/products?category=&q=&country=` | Alle Produkte mit Leitnotierung |
-| `GET /api/products/{slug}?range=1m\|3m\|1y\|5y\|max` | Produktdetail mit Chart, Notierungen, Prognosen |
+| `GET /api/products?category=&q=&country=&futures=` | Alle Produkte mit Leitnotierung, Vorjahr, Terminmarkt-Kennzeichnung |
+| `GET /api/products/{slug}?range=1m\|3m\|1y\|5y\|max` | Produktdetail mit Chart, Notierungen inkl. Vorjahr/Terminmarkt, Prognosen |
 | `GET /api/forecasts?q=&frequency=&category=` | Alle Prognosen |
 | `GET /api/outlook` | Langfrist-Ausblick |
 | `GET /api/sources` | Quellen, Status, Abrufprotokoll |
@@ -118,6 +126,7 @@ Das Update ersetzt Backend, Frontend und `data/outlook.json`, behält aber `/var
 
 | Quelle | Inhalt | Lizenz / Attribution | Abruf |
 |---|---|---|---|
+| **EZB – Euro-Referenzkurse** (`eurofxref-daily.xml`) | Tägliche Fremdwährungskurse (USD, CHF, DKK, GBP, …) zur EUR/kg-Umrechnung | EZB – frei nutzbar mit Quellenangabe | alle 12 Stunden |
 | **Husfarm API v1** (`husfarm.com/v1/`) | Großhandels-/Agrarpreise DE/AT/CH + EEX/MATIF/CME/ICE, Dänemark, EU-Benchmarks; Wochen-/Monatsprognosen mit 80-%-Band und Backtest | CC BY 4.0 – „Source: Husfarm (husfarm.com)" | stündlich; Historien täglich; ETag/If-Modified-Since, sequenziell, Backoff bei 429/503/`Retry-After` |
 | **EU Agri-food Data Portal** (`api.tech.ec.europa.eu/agrifood/api/`) | Amtliche Preismeldungen Deutschland: Getreide, Schwein/Ferkel, Rohmilch, Eier, Molkereiprodukte; Dünger (EU-Ø) | Europäische Kommission – CC BY 4.0 | alle 6 Stunden |
 | **VEZG** (`vezg.de/preisinfo-schweine.html`) | Wöchentliche Leitpreise: Schlachtschwein, Ferkel, Sauen, Kühe O3, Jungbullen R3 | VEZG – öffentliche Preisinformation | alle 6 Stunden |
@@ -126,7 +135,7 @@ Das Update ersetzt Backend, Frontend und `data/outlook.json`, behält aber `/var
 
 **Verhalten bei Quellenfehlern:** Die Daten bleiben mit dem letzten guten Stand sichtbar und werden als „veraltet" gekennzeichnet (Quellenstatus `stale`/`error` mit Zeitstempel und Fehlertext). Es werden keine Werte erfunden. Fehler einer Quelle blockieren die anderen Quellen nicht.
 
-**Normalisierung:** Preise werden in der Einheit der Quelle angezeigt (z. B. €/t, €/kg SG, €/Stück, €/100 kg, USD/t) und zusätzlich intern auf `EUR/kg` umgerechnet, damit Produkte vergleichbar bleiben. Die Auswahl der Leitnotierung je Produkt ist eine redaktionelle Heuristik (deutsche amtliche Meldung bzw. VEZG vor anderen Märkten, keine Bio-Notierung als Leitpreis) und keine Empfehlung.
+**Normalisierung:** Preise werden in der Einheit der Quelle angezeigt (z. B. €/t, €/kg SG, €/Stück, €/100 kg, USD/t) und zusätzlich intern auf `EUR/kg` umgerechnet, damit Produkte vergleichbar bleiben. Fremdwährungen (USD, CHF, DKK, …) werden über die täglichen EZB-Referenzkurse umgerechnet; Einheiten ohne Massebezug (z. B. Stück ohne kg-Angabe, m³, Barrel) haben weiterhin kein €/kg-Äquivalent. Die Auswahl der Leitnotierung je Produkt ist eine redaktionelle Heuristik (deutsche amtliche Meldung bzw. VEZG vor anderen Märkten, keine Bio-Notierung als Leitpreis) und keine Empfehlung.
 
 ## Grenzen und Hinweise
 
@@ -135,7 +144,7 @@ Das Update ersetzt Backend, Frontend und `data/outlook.json`, behält aber `/var
 - **Erstabruf dauert 3–8 Minuten** (ca. 110 höfliche Einzelabrufe mit Pausen; Husfarm-Historien sind der größte Posten). Der Installer lädt die Daten vor dem Servicestart; danach aktualisiert der eingebaute Scheduler im Hintergrund. Bis der erste Abruf fertig ist, meldet `/health` `ready: false`.
 - **Kein Login** (bewusst, v1): Die Oberfläche ist schreibgeschützt und nur zum Lesen gedacht. Nur im vertrauenswürdigen LAN betreiben oder per Reverse Proxy mit Authentifizierung absichern.
 - **Husfarm-Drosselung:** Bei zu schnellen Abrufen antwortet Husfarm mit 429/503 und `Retry-After`; der Client wartet sequenziell (0,7 s), nutzt ETag/If-Modified-Since und wiederholt mit Backoff.
-- **Weltmarktpreise** sind USD-Notierungen der Weltbank ohne Umrechnung in EUR.
+- **Weltmarktpreise** sind USD-Notierungen der Weltbank; das €/kg-Äquivalent wird mit dem aktuellen EZB-Tageskurs berechnet und ist kein historischer Wechselkurs. Die Umrechnung dient der Vergleichbarkeit, nicht der Abrechnung.
 
 ## PWA, Offline und HTTPS
 
@@ -167,8 +176,8 @@ PreisWacht-Proxmox/
 ├── install/preiswacht.sh          # Proxmox-One-Liner-Installer (LXC)
 ├── deploy/preiswacht.service      # systemd-Unit (Quelle der Wahrheit)
 ├── app/backend/preiswacht/        # FastAPI + Scheduler + Store + Adapter
-│   ├── sources/{husfarm,eu_agridata,vezg,worldbank}.py
-│   └── tests/                     # pytest (105 Tests, Fixtures offline)
+│   ├── sources/{husfarm,eu_agridata,vezg,worldbank,ecb_fx}.py
+│   └── tests/                     # pytest (108 Tests, Fixtures offline)
 ├── app/frontend/                  # React 18 + Vite, dist/ vorgebaut
 ├── data/outlook.json              # kuratierter Langfrist-Ausblick
 ├── harness/{run.sh,ui_check.py}   # Mock-PVE-Harness + Playwright-UI-Check
@@ -180,11 +189,12 @@ PreisWacht-Proxmox/
 
 | Prüfung | Ergebnis |
 |---|---|
-| `pytest` (Backend, offline mit Fixtures) | **105 passed** |
+| `pytest` (Backend, offline mit Fixtures) | **108 passed** |
 | `bash -n` + `shellcheck -S warning` (Installer, Harness) | **0 Fehler** |
 | Mock-PVE-Harness (`bash harness/run.sh`) | **200 passed / 0 failed** |
 | Playwright-UI-Check (`harness/ui_check.py`, 7 Routen × 320–1920 px, PWA, Offline) | **217 passed / 0 failed / 0 Hinweise** (lokal und live) |
-| Gezielter Playwright-Audit (URL-Sync, Tastatur/Favoriten, Einheiten, Quellen, Kategorien, Mobile-Karten) | **25/25 passed** |
+| Gezielter Playwright-Audit (Bestand: URL-Sync, Tastatur/Favoriten, Einheiten, Quellen, Kategorien, Mobile-Karten) | **25/25 passed** |
+| Gezielter Playwright-Audit v1.1.0 (Vorjahr, Meine Preise, Terminmärkte, EZB-Karte, Mobil) | **20/20 passed** |
 | Live-Test auf ProxSmartHome (10.120.1.11) | **grün** – siehe unten |
 
 ### Community-Scripts-Check (Phase 1)
@@ -197,7 +207,7 @@ Am 27.12.2026 geprüft: `community-scripts/ProxmoxVE` enthält kein Agrarpreis-/
 
 - **Frischer Install** über den veröffentlichten One-Liner (`raw.githubusercontent.com/HatchetMan111/PreisWacht/main/install/preiswacht.sh`, Raw-URL 200, SHA-256 geprüft) mit `-- --non-interactive --id 133 --storage local-lvm --rootfs 4` → **Exit 0**.
   - `--storage local-lvm` war nötig, weil `local` nur ~3,6 GB frei hatte und der Thin-Pool `local-lvm` (94 % belegt) die automatische 25-%-Reserve-Regel nicht erfüllt; die explizite Wahl umgeht die Reserveprüfung bewusst.
-- **CT 133 `preiswacht` @ `10.120.1.201:8850`** (DHCP), Debian-13-Template, `unprivileged: 1`, `onboot: 1`, `rootfs: local-lvm,size=4G`, `features: nesting=1,keyctl=1`; `pct config` und `--status` geprüft.
+- **CT 133 `AgrarPreis` @ `10.120.1.201:8850`** (DHCP), Debian-13-Template, `unprivileged: 1`, `onboot: 1`, `rootfs: local-lvm,size=4G`, `features: nesting=1,keyctl=1`; `pct config` und `--status` geprüft.
 - **Erststart:** Husfarm-Historien luden im Installer-Skript ~4,5 Minuten (173.943 Beobachtungen); danach startete der Dienst, der Scheduler lud EU-Agridata, VEZG und World Bank nach. Endstand: **1.245 Serien, 115 Produkte, 193.052 Beobachtungen, 75 Prognosen**, Quellen alle `ok` (Husfarm 173.943 · EU-Agridata 8.103 · VEZG 5 · World Bank 12.249). `/health` = HTTP 200, `ready: true`.
 - **Reboot-Test:** `pct reboot 133` → Uptime 29 s, `systemctl is-active preiswacht` = `active`, HTTP 200, IP unverändert `10.120.1.201`, Datenbestand unverändert.
 - **Update-Test:** derselbe veröffentlichte One-Liner mit `-- --update` → **Exit 0**, dreimal ausgeführt (nach Scheduler-Retry/Logging `195775e`, EU-Agridata-Fallback `74f1a7e` und Service-Worker-Cache-Fix `f243e3a`). Daten und Konfiguration blieben erhalten (gleiche Serien-/Beobachtungszahlen vor/nach Update, eigene Variablen in `.env.runtime` erhalten), Service und HTTP danach grün.

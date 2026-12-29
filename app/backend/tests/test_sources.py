@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from preiswacht.sources import eu_agridata, husfarm, worldbank
+from preiswacht.sources import ecb_fx, eu_agridata, husfarm, worldbank
 from preiswacht.sources.common import NOT_MODIFIED, PoliteClient, SourceError, make_series
 from preiswacht.sources.vezg import (
     _split_outside_parens,
@@ -356,3 +356,45 @@ def test_eu_refresh_falls_back_to_short_window(settings, store):
     assert counts["series"] > 50
     # Vollständiger Lauf gilt als abgeschlossen, wenn keine Fehler auftraten
     assert store.get_meta("eu_full_at")
+
+
+# ── EZB-Referenzkurse ────────────────────────────────────────────────────────
+
+def test_ecb_parse_rates(fixtures_dir):
+    data = ecb_fx.parse_rates((fixtures_dir / "ecb_rates.xml").read_text(encoding="utf-8"))
+    assert data["date"] == "2026-12-29" and data["base"] == "EUR"
+    assert data["rates"]["USD"] == pytest.approx(1.22)
+    assert data["rates"]["CHF"] == pytest.approx(0.93)
+    assert data["rates"]["DKK"] == pytest.approx(7.46)
+    with pytest.raises(SourceError):
+        ecb_fx.parse_rates("<kaputt")
+    with pytest.raises(SourceError):
+        ecb_fx.parse_rates("<Cube></Cube>")
+    # ohne USD/CHF → Fehler
+    with pytest.raises(SourceError):
+        ecb_fx.parse_rates('<Cube><Cube time="2026-12-29"><Cube currency="PLN" rate="4.2"/></Cube></Cube>')
+
+
+def test_ecb_refresh_stores_rates_and_converts(settings, store, fixtures_dir):
+    import httpx
+
+    sid = store.upsert_series(make_series(
+        slug="wb:weizen-usd", source_id="worldbank", product_slug="wheat", name="Weizen (Weltmarkt)",
+        market_slug="worldbank-pink-sheet", market_name="Weltbank", country="WLT",
+        unit="USD/t", currency="USD", meta={"kg_per_unit": 1000},
+    ))
+    store.upsert_observations(sid, [("2026-12-01", 610.0, 610.0, 610.0, None)])
+    store.refresh_latest()
+    xml = (fixtures_dir / "ecb_rates.xml").read_text(encoding="utf-8")
+
+    class FakeClient:
+        def get(self, url, use_cache=True, headers=None):
+            assert url == ecb_fx.ECB_URL
+            return httpx.Response(200, text=xml)
+
+    res = ecb_fx.refresh(settings, store, FakeClient())
+    assert res["count"] == 4
+    meta = store.get_meta_json("fx_rates")
+    assert meta["date"] == "2026-12-29" and meta["rates"]["USD"] == pytest.approx(1.22)
+    row = store.get_series("wb:weizen-usd")
+    assert row["last_eur_per_kg"] == pytest.approx(0.5)

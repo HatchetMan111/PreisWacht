@@ -5,10 +5,21 @@ import { useApi, useFavorites } from "../api.js";
 import {
   ChangeBadge, EmptyState, ErrorBox, LoadingBlock, PageHeader, SourceBadge, StaleTag, Value,
 } from "../components/ui.jsx";
-import { fmtDate } from "../format.js";
+import { displayUnit, fmtDate, fmtNumber, fmtPct, trendClass } from "../format.js";
 
 function valueKey(p) {
   return p.eur_per_kg !== null && p.eur_per_kg !== undefined ? Number(p.eur_per_kg) : null;
+}
+
+function compareYoy(dir) {
+  return (a, b) => {
+    const av = a.yoy_pct === null || a.yoy_pct === undefined ? null : Number(a.yoy_pct);
+    const bv = b.yoy_pct === null || b.yoy_pct === undefined ? null : Number(b.yoy_pct);
+    if (av === null && bv === null) return (a.name || "").localeCompare(b.name || "", "de");
+    if (av === null) return 1;
+    if (bv === null) return -1;
+    return (av - bv) * dir;
+  };
 }
 
 // Einheitenübergreifend nur über das €/kg-Äquivalent vergleichen; ohne Äquivalent ans Ende.
@@ -29,6 +40,8 @@ const SORTS = {
   value_asc: { label: "Wert (€/kg-Äquivalent, niedrig → hoch)", fn: compareValue(1) },
   change_desc: { label: "Änderung (hoch → niedrig)", fn: (a, b) => (b.change_pct ?? -Infinity) - (a.change_pct ?? -Infinity) },
   change_asc: { label: "Änderung (niedrig → hoch)", fn: (a, b) => (a.change_pct ?? Infinity) - (b.change_pct ?? Infinity) },
+  yoy_desc: { label: "Vorjahr (hoch → niedrig)", fn: compareYoy(-1) },
+  yoy_asc: { label: "Vorjahr (niedrig → hoch)", fn: compareYoy(1) },
   date_desc: { label: "Stand (neueste zuerst)", fn: (a, b) => String(b.date || "").localeCompare(String(a.date || "")) },
 };
 
@@ -37,10 +50,12 @@ export default function Prices() {
   const query = parseQuery(path.split("?")[1] || "");
   const queryCat = query.category || "";
   const queryQ = query.q || "";
+  const queryFutures = query.futures === "1";
   const [category, setCategory] = useState(queryCat);
   const [q, setQ] = useState(queryQ);
   const [sort, setSort] = useState("name");
   const [onlyFav, setOnlyFav] = useState(false);
+  const [onlyFutures, setOnlyFutures] = useState(queryFutures);
   const [favs, toggleFav] = useFavorites();
   const { data, loading, error, reload } = useApi("/api/products");
   const qTrim = q.trim();
@@ -54,18 +69,23 @@ export default function Prices() {
     setQ(queryQ);
   }, [queryQ]);
 
+  useEffect(() => {
+    setOnlyFutures(queryFutures);
+  }, [queryFutures]);
+
   // Zustand → URL (teilbar, replace ohne Scrollsprung)
   useEffect(() => {
-    if (queryCat === category && queryQ === qTrim) return undefined;
+    if (queryCat === category && queryQ === qTrim && queryFutures === onlyFutures) return undefined;
     const timer = window.setTimeout(() => {
       const params = new URLSearchParams();
       if (category) params.set("category", category);
       if (qTrim) params.set("q", qTrim);
+      if (onlyFutures) params.set("futures", "1");
       const qs = params.toString();
       navigate(qs ? `/preise?${qs}` : "/preise", { replace: true });
     }, 250);
     return () => window.clearTimeout(timer);
-  }, [category, qTrim, queryCat, queryQ, navigate]);
+  }, [category, qTrim, queryCat, queryQ, onlyFutures, queryFutures, navigate]);
 
   const chooseCategory = (key) => {
     setCategory(key);
@@ -89,8 +109,14 @@ export default function Prices() {
       );
     }
     if (onlyFav) list = list.filter((p) => favs.has(p.slug));
+    if (onlyFutures) list = list.filter((p) => p.has_futures);
     return [...list].sort(SORTS[sort]?.fn || SORTS.name.fn);
-  }, [data, category, qTrim, sort, onlyFav, favs]);
+  }, [data, category, qTrim, sort, onlyFav, favs, onlyFutures]);
+
+  const futuresCount = useMemo(
+    () => (data?.products || []).filter((p) => p.has_futures).length,
+    [data]
+  );
 
   if (loading && !data) return <LoadingBlock />;
   if (error && !data) return <ErrorBox message={error} onRetry={reload} />;
@@ -99,7 +125,9 @@ export default function Prices() {
   const catName = (key) => categories.find((c) => c.key === key)?.name || key;
   const emptyText = onlyFav && favs.size === 0
     ? "Noch keine Favoriten – tippe auf das Stern-Symbol, um Produkte zu merken."
-    : "Suche oder Filter anpassen.";
+    : onlyFutures
+      ? "Keine Terminmarkt-Produkte für diese Auswahl – Filter anpassen."
+      : "Suche oder Filter anpassen.";
 
   return (
     <div className="page">
@@ -164,6 +192,15 @@ export default function Prices() {
             >
               <Star size={14} aria-hidden="true" /> Favoriten ({favs.size})
             </button>
+            <button
+              type="button"
+              className={`chip ${onlyFutures ? "active" : ""}`}
+              onClick={() => setOnlyFutures((v) => !v)}
+              aria-pressed={onlyFutures}
+              title="Produkte mit Börsen-Terminkontrakten (EEX, MATIF, ICE, CME)"
+            >
+              Terminmärkte ({futuresCount})
+            </button>
             <label className="sort-label">
               <span className="sr-only">Sortierung</span>
               <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sortierung">
@@ -191,6 +228,7 @@ export default function Prices() {
                   <th>Kategorie</th>
                   <th className="num">Wert</th>
                   <th className="num">Änderung</th>
+                  <th className="num">Vorjahr</th>
                   <th>Markt</th>
                   <th>Stand</th>
                   <th>Quelle</th>
@@ -239,9 +277,27 @@ export default function Prices() {
                     <td className="num">
                       <ChangeBadge changeAbs={p.change_abs} changePct={p.change_pct} unit={p.unit} prevDate={p.prev_date} compact />
                     </td>
+                    <td className="num">
+                      {p.yoy_pct === null || p.yoy_pct === undefined ? (
+                        <span className="muted">–</span>
+                      ) : (
+                        <span
+                          className={`delta ${trendClass(p.yoy_pct)}`}
+                          title={p.yoy_date ? `Vorjahr: ${fmtNumber(p.yoy_value)} ${displayUnit(p.unit)} (${fmtDate(p.yoy_date)})` : "Veränderung zum Vorjahr"}
+                        >
+                          {fmtPct(p.yoy_pct)}
+                        </span>
+                      )}
+                    </td>
                     <td>
                       <div className="cell-market">
                         <span>{p.market_name}</span>
+                        {p.is_futures && <span className="futures-tag">{p.exchange || "Terminmarkt"}</span>}
+                        {!p.is_futures && p.has_futures && (
+                          <span className="futures-hint" title={`${p.futures_count} Terminkontrakte verfügbar`}>
+                            {p.futures_count} Terminkontrakte
+                          </span>
+                        )}
                         {p.stale && <StaleTag />}
                       </div>
                     </td>
@@ -280,9 +336,18 @@ export default function Prices() {
                   <ChangeBadge changeAbs={p.change_abs} changePct={p.change_pct} unit={p.unit} prevDate={p.prev_date} compact />
                 </div>
                 <div className="pc-meta">
-                  <span className="truncate">{p.market_name}</span>
+                  <span className="truncate">
+                    {p.market_name}
+                    {p.is_futures ? ` · ${p.exchange || "Terminmarkt"}` : p.has_futures ? ` · ${p.futures_count} Terminkontrakte` : ""}
+                  </span>
                   <span className="nowrap">{fmtDate(p.date)}</span>
                 </div>
+                {p.yoy_pct !== null && p.yoy_pct !== undefined && (
+                  <div className="pc-yoy muted small">
+                    Vorjahr: <span className={`delta ${trendClass(p.yoy_pct)}`}>{fmtPct(p.yoy_pct)}</span>
+                    {" "}· {fmtNumber(p.yoy_value)} {displayUnit(p.unit)} ({fmtDate(p.yoy_date)})
+                  </div>
+                )}
                 <div className="pc-foot">
                   <SourceBadge sourceId={p.source_id} />
                   {p.stale && <StaleTag />}

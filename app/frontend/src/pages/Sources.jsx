@@ -1,7 +1,7 @@
 import { ExternalLink, Info, RefreshCw } from "lucide-react";
 import { useApi } from "../api.js";
 import { ErrorBox, LoadingBlock, PageHeader, SourceBadge, StatusPill } from "../components/ui.jsx";
-import { fmtCount, fmtDateTime, relTime } from "../format.js";
+import { fmtCount, fmtDate, fmtDateTime, relTime } from "../format.js";
 
 export default function Sources() {
   const { data, loading, error, reload } = useApi("/api/sources");
@@ -43,8 +43,12 @@ export default function Sources() {
                 <strong>{s.last_success_unix ? `${fmtDateTime(s.last_success_unix)} (${relTime(s.last_success_unix)})` : "–"}</strong>
               </div>
               <div>
-                <span className="muted small">Datenbestand</span>
-                <strong>{fmtCount(s.total_observations)} Werte · {fmtCount(s.total_series)} Reihen</strong>
+                <span className="muted small">{s.id === "ecb_fx" ? "Referenzkurse" : "Datenbestand"}</span>
+                <strong>
+                  {s.id === "ecb_fx"
+                    ? (s.fx_date ? `Kurse vom ${fmtDate(s.fx_date)} · ${fmtCount(s.fx_count)} Währungen` : "Noch keine Kurse")
+                    : `${fmtCount(s.total_observations)} Werte · ${fmtCount(s.total_series)} Reihen`}
+                </strong>
               </div>
             </div>
             <div className="muted small">

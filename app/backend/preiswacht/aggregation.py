@@ -9,6 +9,7 @@ from typing import Any
 from .config import (
     CATEGORIES,
     CATEGORY_NAMES,
+    FUTURES_MARKETS,
     LEAD_PRODUCTS,
     PREFERRED_MARKETS,
     PRODUCT_CATEGORY_OVERRIDES,
@@ -51,6 +52,41 @@ def _days_since(iso_date: str | None, ref: date | None = None) -> int:
     except ValueError:
         return 99999
     return max(0, (ref - d).days)
+
+
+def _yoy_target(iso_date: str | None) -> str | None:
+    if not iso_date:
+        return None
+    try:
+        d = date.fromisoformat(str(iso_date)[:10])
+    except ValueError:
+        return None
+    try:
+        return d.replace(year=d.year - 1).isoformat()
+    except ValueError:  # 29.02. → 28.02.
+        return d.replace(year=d.year - 1, day=28).isoformat()
+
+
+def _yoy_fields(store: Store, series_id: int | None, last_value, last_date) -> dict:
+    """Vorjahresvergleich: nächstgelegene Beobachtung um last_date − 1 Jahr (± 45 Tage)."""
+    empty = {"yoy_value": None, "yoy_date": None, "yoy_abs": None, "yoy_pct": None}
+    if series_id is None or last_value is None or not last_date:
+        return empty
+    target = _yoy_target(last_date)
+    if not target:
+        return empty
+    prev = store.get_observation_near(int(series_id), target)
+    if not prev or not prev.get("value"):
+        return empty
+    yoy_value = float(prev["value"])
+    yoy_abs = float(last_value) - yoy_value
+    yoy_pct = (yoy_abs / yoy_value) * 100.0
+    return {
+        "yoy_value": yoy_value,
+        "yoy_date": prev["date"],
+        "yoy_abs": yoy_abs,
+        "yoy_pct": yoy_pct,
+    }
 
 
 def _lead_spec_for(product_slug: str) -> dict | None:
@@ -141,6 +177,8 @@ def series_summary(s: dict, status_by_source: dict[str, str] | None = None) -> d
         "change_pct": change_pct,
         "source_id": src,
         "source_url": s.get("source_url"),
+        "is_futures": (s.get("market_slug") or "") in FUTURES_MARKETS,
+        "exchange": FUTURES_MARKETS.get(s.get("market_slug") or ""),
         "stale": stale,
     }
 
@@ -169,7 +207,12 @@ def _product_summaries(
         category = PRODUCT_CATEGORY_OVERRIDES.get(slug) or primary.get("category") or series_list[0].get("category") or "sonstiges"
         # Falls eine Serie einen anderen deutschen Namen hat, ist der primäre maßgeblich.
         summary = series_summary(primary, status_by_source)
+        summary.update(_yoy_fields(store, primary.get("id"), summary.get("value"), summary.get("date")))
         latest_dates = [s.get("last_date") for s in series_list if s.get("last_date")]
+        futures_count = sum(
+            1 for s in series_list
+            if (s.get("market_slug") or "") in FUTURES_MARKETS and s.get("last_value") is not None
+        )
         summary.update({
             "slug": slug,
             "name": product_name,
@@ -177,6 +220,8 @@ def _product_summaries(
             "series_count": len(series_list),
             "latest_date": max(latest_dates) if latest_dates else summary.get("date"),
             "markets": len({s.get("market_slug") for s in series_list if s.get("market_slug")}),
+            "futures_count": futures_count,
+            "has_futures": futures_count > 0,
         })
         products.append(summary)
     products.sort(key=lambda p: (p.get("name") or "").lower())
@@ -345,6 +390,10 @@ def _sources_payload(store: Store, status_by_source: dict[str, str]) -> list[dic
             "total_series": tot.get("series", 0),
             "total_observations": tot.get("observations", 0),
         })
+        if sid == "ecb_fx":
+            fx = store.get_meta_json("fx_rates") or {}
+            out[-1]["fx_date"] = fx.get("date")
+            out[-1]["fx_count"] = len(fx.get("rates") or {})
     return out
 
 
@@ -352,21 +401,29 @@ def build_meta(store: Store) -> dict:
     status_by_source = _status_map(store)
     counts = store.counts()
     sources = _sources_payload(store, status_by_source)
+    fx = store.get_meta_json("fx_rates") or {}
     return {
         "generated_at": utc_now_iso(),
         "counts": counts,
         "sources": sources,
+        "fx": {
+            "date": fx.get("date"),
+            "base": fx.get("base", "EUR"),
+            "count": len(fx.get("rates") or {}),
+        },
         "forecast_meta": _forecast_meta(store),
         "version": None,  # wird in main.py gesetzt
     }
 
 
 def build_products(store: Store, *, category: str | None = None, q: str | None = None,
-                   country: str | None = None) -> dict:
+                   country: str | None = None, futures: bool = False) -> dict:
     status_by_source = _status_map(store)
     products = _product_summaries(store, status_by_source)
     if category:
         products = [p for p in products if p.get("category") == category]
+    if futures:
+        products = [p for p in products if p.get("has_futures")]
     if q:
         ql = q.strip().lower()
         products = [
@@ -416,6 +473,7 @@ def build_product_detail(store: Store, product_slug: str, range_key: str = "1y")
     series_list = []
     for r in sorted(rows, key=lambda x: (-(_series_score(x, _lead_spec_for(product_slug))), x.get("name") or "")):
         s = series_summary(r, status_by_source)
+        s.update(_yoy_fields(store, r.get("id"), s.get("value"), s.get("date")))
         s["is_primary"] = r["slug"] == primary["slug"]
         s["observations"] = None
         series_list.append(s)
@@ -435,7 +493,10 @@ def build_product_detail(store: Store, product_slug: str, range_key: str = "1y")
             ),
             "series_count": len(rows),
         },
-        "primary": series_summary(primary, status_by_source),
+        "primary": {
+            **series_summary(primary, status_by_source),
+            **_yoy_fields(store, primary.get("id"), primary.get("last_value"), primary.get("last_date")),
+        },
         "chart": {
             "range": range_key if range_key in RANGE_DAYS else "1y",
             "series_slug": chart_row.get("slug"),

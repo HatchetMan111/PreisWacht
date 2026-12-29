@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import time
 
+import pytest
+
 from preiswacht.aggregation import (
     choose_primary,
     series_summary,
@@ -207,3 +209,28 @@ def test_normalize_stored_units_is_idempotent(store):
     row = next(r for r in store.list_series_latest() if r["id"] == sid)
     assert row["unit"] == "EUR/Ster"
     assert store.normalize_stored_units() == 0
+
+
+def test_recompute_eur_per_kg_for_foreign_currency(store):
+    sid = store.upsert_series({
+        "slug": "wb:mais", "source_id": "worldbank", "product_slug": "corn", "product_name": "Mais",
+        "category": "getreide", "name": "Mais (Weltmarkt)", "market_slug": "worldbank-pink-sheet",
+        "market_name": "Weltbank", "country": "WLT", "unit": "USD/t", "currency": "USD",
+        "meta": {"kg_per_unit": 1000},
+    })
+    store.upsert_observations(sid, [
+        ("2026-11-01", 244.0, 244.0, 244.0, None),
+        ("2026-12-01", 610.0, 610.0, 610.0, None),
+    ])
+    store.refresh_latest()
+    # ohne FX-Kurse keine Umrechnung
+    assert store.recompute_eur_per_kg() == 0
+    store.set_meta("fx_rates", {"date": "2026-12-29", "base": "EUR", "rates": {"USD": 1.22}})
+    assert store.recompute_eur_per_kg() == 2
+    row = store.get_series("wb:mais")
+    assert row["last_value"] == 610.0 and row["last_eur_per_kg"] == pytest.approx(0.5)
+    obs = store.get_observations(sid)
+    assert obs[-1]["eur_per_kg"] == pytest.approx(0.5)
+    assert obs[0]["eur_per_kg"] == pytest.approx(0.2)
+    # idempotent
+    assert store.recompute_eur_per_kg() == 0

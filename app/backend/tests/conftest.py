@@ -61,9 +61,20 @@ def populated_store(store: Store) -> Store:
     )
     wid = store.upsert_series(wheat)
     store.upsert_observations(wid, [
+        ("2025-12-09", 230.0, 230.0, 230.0, 0.23),  # Vorjahr für YoY
         ("2026-12-07", 250.0, 250.0, 250.0, 0.25),
         ("2026-12-14", 264.5, 264.5, 264.5, 0.2645),
     ])
+
+    # Weizen-Terminkurs (MATIF) für Terminmarkt-Filter
+    wheat_fut = make_series(
+        slug="husfarm:euronext-paris-matif:wheat-march",
+        source_id="husfarm", product_slug="wheat", name="Milling wheat, March 2027",
+        market_slug="euronext-paris-matif", market_name="Euronext Paris (MATIF)", country="FR",
+        unit="EUR/t", currency="EUR",
+    )
+    wfid = store.upsert_series(wheat_fut)
+    store.upsert_observations(wfid, [("2026-12-23", 226.25, 226.25, 226.25, 0.22625)])
 
     # Raps: Husfarm-Historie (zwei Punkte)
     rape = make_series(
@@ -83,6 +94,15 @@ def populated_store(store: Store) -> Store:
         ("2026-12-01", 500.0, 510.0, 505.0, 0.505),
         ("2026-12-08", 520.0, 530.0, 525.0, 0.525),
     ])
+
+    # Raps-Weltmarkt in USD (für EZB-Umrechnung)
+    rape_wb = make_series(
+        slug="worldbank:rapeseed", source_id="worldbank", product_slug="rapeseed",
+        name="Raps (Weltmarkt)", market_slug="worldbank-pink-sheet", market_name="Weltbank Pink Sheet",
+        country="WLT", unit="USD/t", currency="USD", meta={"kg_per_unit": 1000},
+    )
+    rwid = store.upsert_series(rape_wb)
+    store.upsert_observations(rwid, [("2026-12-01", 610.0, 610.0, 610.0, None)])
 
     # Schwein: VEZG-Beobachtung
     pork = make_series(
@@ -114,7 +134,10 @@ def populated_store(store: Store) -> Store:
     store.set_source_result("husfarm", True, 42)
     store.set_source_result("eu_agridata", True, 7)
     store.set_source_result("vezg", True, 5)
+    store.set_meta("fx_rates", {"date": "2026-12-29", "base": "EUR", "rates": {"USD": 1.22, "CHF": 0.93, "DKK": 7.46}})
+    store.set_source_result("ecb_fx", True, 8)
     store.refresh_latest()
+    store.recompute_eur_per_kg()
     return store
 
 

@@ -49,6 +49,16 @@ class Settings:
 
 # ── Quellen ──────────────────────────────────────────────────────────────────
 SOURCES: dict[str, dict] = {
+    "ecb_fx": {
+        "name": "EZB – Euro-Referenzkurse",
+        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+        "api_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+        "license": "EZB – Euro-Referenzkurse (frei nutzbar mit Quellenangabe)",
+        "attribution": "European Central Bank, Euro foreign exchange reference rates",
+        "description": "Tägliche Euro-Referenzkurse der EZB zur Umrechnung von USD-, CHF- und DKK-Preisen in EUR/kg-Äquivalente.",
+        "stale_after": 5 * 24 * 3600,
+        "interval": 12 * 3600,
+    },
     "husfarm": {
         "name": "Husfarm (Agrarmarktpreise)",
         "url": "https://husfarm.com/",
@@ -89,6 +99,14 @@ SOURCES: dict[str, dict] = {
         "stale_after": 30 * 3600,
         "interval": 24 * 3600,
     },
+}
+
+# ── Terminmärkte (Börsen-Futures) ───────────────────────────────────────────
+FUTURES_MARKETS: dict[str, str] = {
+    "european-energy-exchange": "EEX",
+    "euronext-paris-matif": "MATIF",
+    "ice-futures-europe": "ICE",
+    "cme-group": "CME",
 }
 
 # ── Husfarm-Marktauswahl ─────────────────────────────────────────────────────

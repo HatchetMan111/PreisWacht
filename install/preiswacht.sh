@@ -28,7 +28,7 @@
 set -Eeuo pipefail
 
 # ── Defaults / Metadaten ────────────────────────────────────────────────────
-INSTALLER_VERSION="1.0.1"
+INSTALLER_VERSION="1.1.0"
 APP_NAME="PreisWacht"
 APP_SLUG="preiswacht"
 SERVICE_NAME="preiswacht"
@@ -48,7 +48,7 @@ ONE_LINER='bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan11
 
 # Container-Defaults (bewusst schlank: kein Node/Redis/Docker nötig; SQLite + Python-venv)
 CT_ID="${CTID:-}"
-CT_HOSTNAME="${CT_HOSTNAME:-preiswacht}"
+CT_HOSTNAME="${CT_HOSTNAME:-AgrarPreis}"
 CT_STORAGE="${STORAGE:-}"          # leer = automatisch (Thin-Pool bevorzugt)
 CT_ROOTFS="${DISK:-4}"             # GB – Debian + Python-venv + Frontend + SQLite
 CT_CORES="${CPU:-1}"               # vCPU
@@ -267,8 +267,8 @@ validate_args() {
   if [[ "$CT_UNPRIV" != "0" && "$CT_UNPRIV" != "1" ]]; then
     die "UNPRIV muss 0 oder 1 sein (ist: '$CT_UNPRIV')."
   fi
-  if ! [[ "$CT_HOSTNAME" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ ]]; then
-    die "Ungültiger Hostname '$CT_HOSTNAME' (nur a–z, 0–9 und -; max. 63 Zeichen)."
+  if ! [[ "$CT_HOSTNAME" =~ ^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$ ]]; then
+    die "Ungültiger Hostname '$CT_HOSTNAME' (nur a–z/A–Z, 0–9 und -; max. 63 Zeichen)."
   fi
   if [[ ${#CT_HOSTNAME} -gt 63 ]]; then
     die "Hostname zu lang (max. 63 Zeichen)."
@@ -863,7 +863,7 @@ PYTHONDONTWRITEBYTECODE=1
 ENVEOF
 mv "$ENV_TMP" "$ENV_FILE"
 
-APP_VER=$(cd /opt/preiswacht/backend && /opt/preiswacht/.venv/bin/python -c 'import preiswacht; print(preiswacht.VERSION)' 2>/dev/null || echo "1.0.1")
+APP_VER=$(cd /opt/preiswacht/backend && /opt/preiswacht/.venv/bin/python -c 'import preiswacht; print(preiswacht.VERSION)' 2>/dev/null || echo "1.1.0")
 echo "$APP_VER" > /opt/preiswacht/.version
 
 chown -R root:root /opt/preiswacht/backend /opt/preiswacht/frontend /opt/preiswacht/data
@@ -1023,7 +1023,7 @@ print_summary() {
   ct_ip=$(get_ct_ip "$CT_ID")
   if [[ -z "$ct_ip" ]]; then ct_ip="<IP-ADRESSE>"; fi
   installed_version=$(get_installed_version "$CT_ID" || true)
-  if [[ -z "$installed_version" ]]; then installed_version="1.0.1"; fi
+  if [[ -z "$installed_version" ]]; then installed_version="1.1.0"; fi
   storage_info=$(pct config "$CT_ID" 2>/dev/null \
     | awk -F': ' '/^rootfs/ {split($2, a, ":"); print a[1]; exit}' || true)
   if [[ -z "$storage_info" ]]; then storage_info="$CT_STORAGE"; fi

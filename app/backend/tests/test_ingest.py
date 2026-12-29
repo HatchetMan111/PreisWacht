@@ -83,8 +83,8 @@ def test_run_all_continues_after_source_failure(settings, store, monkeypatch):
 def test_scheduler_due_sources(settings, store):
     _seed(store)
     sched = Scheduler(settings, store)
-    assert set(sched._due_sources()) == {"husfarm", "eu_agridata", "vezg", "worldbank"}
-    for sid in ("husfarm", "eu_agridata", "vezg", "worldbank"):
+    assert set(sched._due_sources()) == {"ecb_fx", "husfarm", "eu_agridata", "vezg", "worldbank"}
+    for sid in ("ecb_fx", "husfarm", "eu_agridata", "vezg", "worldbank"):
         store.set_source_result(sid, True, 1)
     assert sched._due_sources() == []
     # husfarm-Intervall 1h: alten Versuch simulieren

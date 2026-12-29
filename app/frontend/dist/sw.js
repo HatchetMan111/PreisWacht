@@ -1,6 +1,6 @@
 /* PreisWacht Service Worker – automatisch erzeugt */
-const VERSION = "pw-1798538438155";
-const PRECACHE = ["/assets/index-CkIU1us6.css","/assets/index-Co-B7VMw.js","/favicon.svg","/icons/apple-touch-icon-180.png","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/index.html","/manifest.webmanifest","/theme-init.js"];
+const VERSION = "pw-1798547310138";
+const PRECACHE = ["/assets/index-CH2RIcgA.js","/assets/index-D_NOyyEb.css","/favicon.svg","/icons/apple-touch-icon-180.png","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/index.html","/manifest.webmanifest","/theme-init.js"];
 const API_CACHE = "pw-api-v1";
 
 self.addEventListener("install", (event) => {

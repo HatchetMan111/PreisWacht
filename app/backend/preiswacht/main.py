@@ -60,8 +60,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             fixed = store.normalize_stored_units()
             if fixed:
                 logger.info("Einheiten normalisiert: %d Serien", fixed)
+            converted = store.recompute_eur_per_kg()
+            if converted:
+                logger.info("EUR/kg-Äquivalent aktualisiert: %d Werte", converted)
         except Exception:  # Migration darf den Start nie verhindern
-            logger.exception("Normalisierung der Einheiten fehlgeschlagen")
+            logger.exception("Normalisierung/EUR-Umrechnung fehlgeschlagen")
         await scheduler.start()
         try:
             yield
@@ -150,9 +153,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         category: str | None = None,
         q: str | None = None,
         country: str | None = None,
+        futures: bool = False,
     ) -> dict:
         response.headers["Cache-Control"] = "no-store"
-        return build_products(store, category=category, q=q, country=country)
+        return build_products(store, category=category, q=q, country=country, futures=futures)
 
     @app.get("/api/products/{slug}")
     def api_product_detail(slug: str, response: Response, range: str = Query("1y")) -> dict:

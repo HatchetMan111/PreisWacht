@@ -9,20 +9,21 @@ import time
 from typing import Callable
 
 from .config import SOURCES, Settings
-from .sources import eu_agridata, husfarm, vezg, worldbank
+from .sources import ecb_fx, eu_agridata, husfarm, vezg, worldbank
 from .sources.common import PoliteClient, SourceError
 from .store import Store
 
 logger = logging.getLogger("preiswacht.ingest")
 
 REFRESHERS: dict[str, Callable[..., dict]] = {
+    "ecb_fx": ecb_fx.refresh,
     "husfarm": husfarm.refresh,
     "eu_agridata": eu_agridata.refresh,
     "vezg": vezg.refresh,
     "worldbank": worldbank.refresh,
 }
 
-SOURCE_ORDER = ["husfarm", "eu_agridata", "vezg", "worldbank"]
+SOURCE_ORDER = ["ecb_fx", "husfarm", "eu_agridata", "vezg", "worldbank"]
 
 
 def run_source(
@@ -43,6 +44,12 @@ def run_source(
     store.touch_source(source_id)
     try:
         result = fn(settings, store, client, full=full) or {}
+        if source_id != "ecb_fx":
+            # Fremdwährungs-Beobachtungen (USD/CHF/DKK) mit vorhandenen EZB-Kursen umrechnen
+            try:
+                store.recompute_eur_per_kg()
+            except Exception:  # noqa: BLE001 - Umrechnung darf Ingest nicht kippen
+                logger.exception("EUR/kg-Umrechnung nach Quelle %s fehlgeschlagen", source_id)
         count = int(result.get("count") or 0)
         errors = list(result.get("errors") or [])
         store.set_source_result(source_id, True, count)

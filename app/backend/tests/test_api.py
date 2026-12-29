@@ -33,11 +33,12 @@ def test_api_meta(client):
     assert r.status_code == 200
     assert r.headers["cache-control"] == "no-store"
     data = r.json()
-    assert data["version"] == "1.0.1"
+    assert data["version"] == "1.1.0"
     assert data["counts"]["products"] == 3
-    assert {s["id"] for s in data["sources"]} == {"husfarm", "eu_agridata", "vezg", "worldbank"}
+    assert {s["id"] for s in data["sources"]} == {"ecb_fx", "husfarm", "eu_agridata", "vezg", "worldbank"}
     status = {s["id"]: s["status"] for s in data["sources"]}
-    assert status["husfarm"] == "ok" and status["eu_agridata"] == "ok" and status["vezg"] == "ok"
+    assert data["fx"]["date"] == "2026-12-29" and data["fx"]["count"] == 3
+    assert status["husfarm"] == "ok" and status["eu_agridata"] == "ok" and status["vezg"] == "ok" and status["ecb_fx"] == "ok"
 
 
 def test_overview(client):
@@ -52,6 +53,9 @@ def test_overview(client):
     assert wheat["label"] == "Weizen"
     assert wheat["spark"] and wheat["spark"][-1] == ["2026-12-14", 264.5]
     assert isinstance(wheat["change_pct"], float)
+    assert wheat["yoy_value"] == 230.0 and wheat["yoy_pct"] == 15.0  # (264,5-230)/230*100
+    assert wheat["yoy_date"] == "2025-12-09"
+    assert wheat["has_futures"] is True and wheat["futures_count"] == 1
     cats = {c["key"]: c for c in data["categories"]}
     assert cats["getreide"]["count"] == 2  # Weizen + Raps
     assert cats["vieh"]["count"] == 1
@@ -83,9 +87,23 @@ def test_products_listing_filters(client):
     # Land
     de = client.get("/api/products?country=de").json()
     assert de["count"] == 3
-    none = client.get("/api/products?country=FR").json()
+    fr = {p["slug"] for p in client.get("/api/products?country=FR").json()["products"]}
+    assert fr == {"wheat"}  # nur der MATIF-Weizen-Terminkurs liegt in FR
+    none = client.get("/api/products?country=XX").json()
     assert none["count"] == 0
     assert len(data["categories"]) >= 10
+    # Vorjahresvergleich + Terminmärkte
+    wheat = next(p for p in data["products"] if p["slug"] == "wheat")
+    assert wheat["yoy_pct"] == 15.0 and wheat["has_futures"] is True
+    fut = client.get("/api/products?futures=true").json()
+    assert fut["count"] == 1 and fut["products"][0]["slug"] == "wheat"
+    # USD-Weltmarktpreis über EZB-Kurs in EUR/kg umgerechnet (610 / 1,22 / 1000)
+    raps = next(p for p in data["products"] if p["slug"] == "rapeseed")
+    assert raps["series_count"] == 2
+    raps_detail = client.get("/api/products/rapeseed").json()
+    wb = next(s for s in raps_detail["series"] if s["source_id"] == "worldbank")
+    assert wb["eur_per_kg"] == pytest.approx(0.5)
+    assert raps_detail["product"]["category"] == "getreide"
 
 
 def test_product_detail_wheat(client):
@@ -101,12 +119,16 @@ def test_product_detail_wheat(client):
     assert d["chart"]["market_name"] == "EU-Agridata (Deutschland, amtlich)"
     assert d["product"]["category_name"] == "Getreide & Ölsaaten"
     assert [p["date"] for p in d["chart"]["points"]] == ["2026-12-07", "2026-12-14"]
-    assert len(d["series"]) == 1
+    assert len(d["series"]) == 2
+    assert d["primary"]["yoy_pct"] == 15.0 and d["primary"]["yoy_value"] == 230.0
+    fut = next(s for s in d["series"] if s["source_id"] == "husfarm")
+    assert fut["is_futures"] is True and fut["exchange"] == "MATIF"
+    assert any(s["is_futures"] is False and s["exchange"] is None for s in d["series"])
     assert d["forecasts"] == []
     # Zeitraum abweichend
     alltime = client.get("/api/products/wheat?range=max").json()
     assert alltime["chart"]["range"] == "max"
-    assert len(alltime["chart"]["points"]) == 2
+    assert len(alltime["chart"]["points"]) == 3
     # ungültiger Bereich fällt auf 1y zurück
     assert client.get("/api/products/wheat?range=quatsch").json()["chart"]["range"] == "1y"
 
@@ -157,17 +179,19 @@ def test_outlook(client):
 
 def test_sources(client):
     data = client.get("/api/sources").json()
-    assert len(data["sources"]) == 4
+    assert len(data["sources"]) == 5
     hus = next(s for s in data["sources"] if s["id"] == "husfarm")
     assert hus["status"] == "ok" and hus["last_count"] == 42
     assert hus["license"] == "CC BY 4.0"
-    assert hus["total_series"] == 1 and hus["total_observations"] == 2
+    assert hus["total_series"] == 2 and hus["total_observations"] == 3
     eu = next(s for s in data["sources"] if s["id"] == "eu_agridata")
-    assert eu["total_observations"] == 2
+    assert eu["total_observations"] == 3
     vezg = next(s for s in data["sources"] if s["id"] == "vezg")
     assert vezg["total_series"] == 1 and vezg["total_observations"] == 1
     wb = next(s for s in data["sources"] if s["id"] == "worldbank")
-    assert wb["total_series"] == 0 and wb["total_observations"] == 0
+    assert wb["total_series"] == 1 and wb["total_observations"] == 1
+    ecb = next(s for s in data["sources"] if s["id"] == "ecb_fx")
+    assert ecb["status"] == "ok" and ecb["fx_date"] == "2026-12-29" and ecb["fx_count"] == 3
     assert data["counts"]["forecasts"] == 3
 
 
@@ -180,15 +204,20 @@ def test_export_csv(client):
     rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig")), delimiter=";"))
     assert rows[0][0] == "Produkt" and rows[0][-1] == "Status"
     assert "Vorwert-Datum" in rows[0] and "Änderung %" in rows[0]
-    body = {row[0]: row for row in rows[1:]}
-    assert "Weizen" in body and "Raps" in body and "Schweinefleisch" in body
-    weizen = body["Weizen"]
+    body = rows[1:]
+    names = {row[0] for row in body}
+    assert {"Weizen", "Raps", "Schweinefleisch"} <= names
+    weizen = next(row for row in body if row[0] == "Weizen" and row[11] == "eu_agridata")
     assert weizen[6] == "264,5" and weizen[7] == "2026-12-14"
     assert weizen[8] == "250,0" and weizen[9] == "2026-12-07"
     assert weizen[10] == "5,80"  # (264,5-250,0)/250,0*100
-    assert weizen[11] == "eu_agridata" and weizen[13] == "ok"
-    assert body["Raps"][6] == "525,0"
-    assert body["Raps"][8] == "505,0" and body["Raps"][9] == "2026-12-01"
+    assert weizen[13] == "ok"
+    raps = next(row for row in body if row[0] == "Raps" and row[11] == "husfarm")
+    assert raps[6] == "525,0"
+    assert raps[8] == "505,0" and raps[9] == "2026-12-01"
+    # Weltmarkt-Raps (USD) ist als eigene Zeile enthalten; Wert bleibt native USD
+    wb = next(row for row in body if row[0] == "Raps" and row[11] == "worldbank")
+    assert wb[5] == "USD/t" and wb[6] == "610,0"
 
 
 def test_security_headers(client):

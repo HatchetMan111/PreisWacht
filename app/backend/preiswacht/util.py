@@ -191,12 +191,29 @@ def unit_mass_factor(unit: str | None) -> float | None:
     return None
 
 
-def eur_per_kg_from(mid: float | None, currency: str | None, unit: str, kg_per_unit: float | None = None) -> float | None:
-    """Rechnet einen Preis in EUR/kg um, wenn Währung EUR und Einheit es hergibt."""
+def fx_rate_for(fx_rates: dict | None, currency: str | None) -> float | None:
+    """Liefert den EZB-Kurs (Fremdwährung je 1 EUR) aus einer flachen oder Meta-Struktur."""
+    if not fx_rates or not currency:
+        return None
+    rates = fx_rates.get("rates") if isinstance(fx_rates.get("rates"), dict) else fx_rates
+    try:
+        rate = float(rates.get(str(currency).upper()))
+    except (TypeError, ValueError, AttributeError):
+        return None
+    return rate if rate > 0 else None
+
+
+def eur_per_kg_from(mid: float | None, currency: str | None, unit: str, kg_per_unit: float | None = None,
+                    fx_rates: dict | None = None) -> float | None:
+    """Rechnet einen Preis in EUR/kg um – bei Fremdwährung über EZB-Kurse, sofern verfügbar."""
     if mid is None:
         return None
-    if (currency or "").upper() != "EUR":
-        return None
+    curr = (currency or "").upper()
+    if curr != "EUR":
+        rate = fx_rate_for(fx_rates, curr)
+        if rate is None:
+            return None
+        mid = mid / rate
     u = (unit or "").lower()
     if "stück" in u or "head" in u or "piece" in u:
         if kg_per_unit and kg_per_unit > 0:

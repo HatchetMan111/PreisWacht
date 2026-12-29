@@ -7,7 +7,7 @@ import {
 } from "../components/ui.jsx";
 import PriceChart from "../components/PriceChart.jsx";
 import ForecastChart from "../components/ForecastChart.jsx";
-import { displayUnit, fmtDate, fmtNumber, fmtPct, freqLabel, sourceName } from "../format.js";
+import { displayUnit, fmtDate, fmtNumber, fmtPct, freqLabel, sourceName, trendClass } from "../format.js";
 
 const RANGES = [
   ["1m", "1M"],
@@ -62,6 +62,7 @@ function ProductForecastCard({ f }) {
 export default function Product({ slug }) {
   const [range, setRange] = useState("1y");
   const [showAllSeries, setShowAllSeries] = useState(false);
+  const [onlyFutures, setOnlyFutures] = useState(false);
   const [shownData, setShownData] = useState(null);
   const { path } = useRouter();
   const { data, loading, error, reload } = useApi(`/api/products/${encodeURIComponent(slug)}?range=${range}`);
@@ -86,7 +87,9 @@ export default function Product({ slug }) {
 
   const { product, primary, chart, series, forecasts } = view;
   const chartSource = chart.source_id || primary.source_id;
-  const visibleSeries = showAllSeries ? series : series.slice(0, 12);
+  const futuresCount = series.filter((s) => s.is_futures).length;
+  const baseSeries = onlyFutures ? series.filter((s) => s.is_futures) : series;
+  const visibleSeries = showAllSeries ? baseSeries : baseSeries.slice(0, 12);
 
   return (
     <div className="page">
@@ -112,6 +115,17 @@ export default function Product({ slug }) {
             <span>·</span>
             <span>Stand {fmtDate(primary.date)}</span>
             {primary.prev_date && <span className="muted">(Vorwert {fmtDate(primary.prev_date)})</span>}
+            {primary.yoy_pct !== null && primary.yoy_pct !== undefined && (
+              <>
+                <span>·</span>
+                <span
+                  className={`delta ${trendClass(primary.yoy_pct)}`}
+                  title={primary.yoy_date ? `Vorjahr: ${fmtNumber(primary.yoy_value)} ${displayUnit(primary.unit)} (${fmtDate(primary.yoy_date)})` : "Veränderung zum Vorjahr"}
+                >
+                  Vorjahr {fmtPct(primary.yoy_pct)}
+                </span>
+              </>
+            )}
             {primary.source_url && (
               <a href={primary.source_url} target="_blank" rel="noopener noreferrer" className="text-link">
                 Quelle <ExternalLink size={13} aria-hidden="true" />
@@ -171,7 +185,19 @@ export default function Product({ slug }) {
       <section aria-label="Weitere Märkte">
         <SectionHead
           title="Weitere Märkte & Quellen"
-          subtitle={`${series.length} Preisreihen für ${product.name}`}
+          subtitle={onlyFutures
+            ? `${baseSeries.length} Terminmarkt-Reihen für ${product.name}`
+            : `${series.length} Preisreihen für ${product.name}`}
+          action={futuresCount > 0 ? (
+            <button
+              type="button"
+              className={`chip ${onlyFutures ? "active" : ""}`}
+              aria-pressed={onlyFutures}
+              onClick={() => setOnlyFutures((v) => !v)}
+            >
+              Terminmärkte ({futuresCount})
+            </button>
+          ) : null}
         />
         <div className="panel table-wrap">
           <table className="price-table series-table">
@@ -183,6 +209,7 @@ export default function Product({ slug }) {
                 <th className="num">Wert</th>
                 <th>Einheit</th>
                 <th className="num">Änderung</th>
+                <th className="num">Vorjahr</th>
                 <th>Stand</th>
                 <th>Quelle</th>
               </tr>
@@ -193,6 +220,7 @@ export default function Product({ slug }) {
                   <td>
                     <strong>{s.name}</strong>
                     {s.is_primary && <span className="primary-tag">Leitsorte</span>}
+                    {s.is_futures && <span className="futures-tag" title="Börsen-Terminkontrakt">{s.exchange || "Terminmarkt"}</span>}
                   </td>
                   <td>{s.market_name}</td>
                   <td>{s.country || "–"}</td>
@@ -204,6 +232,15 @@ export default function Product({ slug }) {
                     ) : (
                       <span className={`delta ${s.change_pct > 0 ? "up" : s.change_pct < 0 ? "down" : "flat"}`}>
                         {fmtPct(s.change_pct)}
+                      </span>
+                    )}
+                  </td>
+                  <td className="num">
+                    {s.yoy_pct === null || s.yoy_pct === undefined ? (
+                      <span className="muted">–</span>
+                    ) : (
+                      <span className={`delta ${trendClass(s.yoy_pct)}`} title={`Vorjahr: ${fmtNumber(s.yoy_value)} ${displayUnit(s.unit)} (${fmtDate(s.yoy_date)})`}>
+                        {fmtPct(s.yoy_pct)}
                       </span>
                     )}
                   </td>
@@ -219,9 +256,9 @@ export default function Product({ slug }) {
             </tbody>
           </table>
         </div>
-        {series.length > 12 && (
+        {baseSeries.length > 12 && (
           <button type="button" className="btn btn-ghost more-btn" onClick={() => setShowAllSeries((v) => !v)}>
-            {showAllSeries ? "Weniger anzeigen" : `Alle ${series.length} Preisreihen anzeigen`}
+            {showAllSeries ? "Weniger anzeigen" : `Alle ${baseSeries.length} Preisreihen anzeigen`}
           </button>
         )}
       </section>

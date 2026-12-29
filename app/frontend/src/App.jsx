@@ -205,7 +205,7 @@ function Shell() {
 
           <footer className="app-footer">
             <div>
-              <strong>PreisWacht</strong> · Agrarpreise & Prognosen · Version {meta.data?.version || "1.0.1"}
+              <strong>PreisWacht</strong> · Agrarpreise & Prognosen · Version {meta.data?.version || "1.1.0"}
             </div>
             <div className="muted small">
               Daten: Husfarm (CC BY 4.0), EU Agri-food Data Portal, VEZG, World Bank Pink Sheet. Keine Anlage- oder Handelsberatung.

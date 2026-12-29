@@ -1641,3 +1641,94 @@ html[data-theme="dark"] .skip-link { color: #07110c; }
 .chart-panel.is-loading { opacity: 0.65; }
 svg.price-chart:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 .empty-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+
+
+/* ── Favoriten, Vorjahresvergleich, Terminmärkte (v1.1.0) ─────────────────── */
+.kpi-yoy { font-size: 0.7rem; white-space: nowrap; }
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.fav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 13px;
+  min-width: 0;
+}
+
+.fav-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fav-card-title {
+  font-weight: 650;
+  font-size: 0.92rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fav-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fav-card-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.futures-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+
+.futures-hint {
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pc-yoy { font-size: 0.73rem; }
+
+@media (max-width: 760px) {
+  .favorites-grid { grid-template-columns: 1fr; }
+}
+
+
+.favorites-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 380px) {
+  .mobile-top .mt-actions .status-pill {
+    padding: 3px 7px;
+    font-size: 0;
+    gap: 0;
+  }
+  .mobile-top .mt-actions .status-pill .dot { width: 8px; height: 8px; }
+}

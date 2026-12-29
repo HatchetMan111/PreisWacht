@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { ArrowRight, ChevronDown, ChevronUp, TrendingUp } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, Star, TrendingUp } from "lucide-react";
 import { Link } from "../router.jsx";
-import { useApi } from "../api.js";
+import { useApi, useFavorites } from "../api.js";
 import {
   ChangeBadge, ErrorBox, LoadingBlock, SectionHead, SourceBadge, StaleTag, Value, PageHeader,
 } from "../components/ui.jsx";
 import Sparkline from "../components/Sparkline.jsx";
-import { displayUnit, fmtDate, fmtNumber, fmtPct, freqLabel } from "../format.js";
+import { displayUnit, fmtDate, fmtNumber, fmtPct, freqLabel, trendClass } from "../format.js";
 
 function KpiCard({ k }) {
   return (
@@ -20,6 +20,14 @@ function KpiCard({ k }) {
         <div className="kpi-change">
           <ChangeBadge changeAbs={k.change_abs} changePct={k.change_pct} unit={k.unit} prevDate={k.prev_date} compact />
           <span className="kpi-sub">{k.market_name} · {fmtDate(k.date)}</span>
+          {k.yoy_pct !== null && k.yoy_pct !== undefined && (
+            <span
+              className={`kpi-yoy delta ${trendClass(k.yoy_pct)}`}
+              title={k.yoy_date ? `Vorjahr: ${fmtNumber(k.yoy_value)} ${displayUnit(k.unit)} (${fmtDate(k.yoy_date)})` : "Veränderung zum Vorjahr"}
+            >
+              Vorjahr {fmtPct(k.yoy_pct)}
+            </span>
+          )}
         </div>
         <div className="kpi-spark">
           <Sparkline points={k.spark || []} height={38} />
@@ -107,6 +115,60 @@ function ForecastTeaserCard({ f }) {
   );
 }
 
+function FavoritesSection({ data }) {
+  const [favs, toggleFav] = useFavorites();
+  const bySlug = new Map();
+  for (const cat of data.categories || []) {
+    for (const p of cat.products || []) bySlug.set(p.slug, p);
+  }
+  const items = [...favs].map((slug) => bySlug.get(slug)).filter(Boolean);
+
+  return (
+    <section aria-label="Meine Preise">
+      <SectionHead
+        title="Meine Preise"
+        subtitle="Favoriten – mit ★ in „Alle Preise“ merken"
+        action={<Link to="/preise" className="text-link">Favoriten verwalten <ArrowRight size={14} aria-hidden="true" /></Link>}
+      />
+      {items.length === 0 ? (
+        <div className="panel empty-note favorites-empty">
+          <span>Noch keine Favoriten. In „Alle Preise“ auf den Stern tippen – die Auswahl erscheint hier.</span>
+          <Link to="/preise" className="btn btn-outline">Zu „Alle Preise“</Link>
+        </div>
+      ) : (
+        <div className="favorites-grid">
+          {items.map((p) => (
+            <article key={p.slug} className="fav-card panel">
+              <div className="fav-card-head">
+                <Link to={`/produkt/${p.slug}`} className="fav-card-title">{p.name}</Link>
+                <button
+                  type="button"
+                  className="fav-btn active"
+                  aria-label={`${p.name} aus Favoriten entfernen`}
+                  aria-pressed="true"
+                  onClick={() => toggleFav(p.slug)}
+                >
+                  <Star size={16} aria-hidden="true" />
+                </button>
+              </div>
+              <Value value={p.value} unit={p.unit} size="md" />
+              <div className="fav-card-meta">
+                <ChangeBadge changeAbs={p.change_abs} changePct={p.change_pct} unit={p.unit} prevDate={p.prev_date} compact />
+                {p.yoy_pct !== null && p.yoy_pct !== undefined && (
+                  <span className={`delta ${trendClass(p.yoy_pct)} small`} title={p.yoy_date ? `Vorjahr (${fmtDate(p.yoy_date)})` : "Vorjahr"}>
+                    Vorjahr {fmtPct(p.yoy_pct)}
+                  </span>
+                )}
+              </div>
+              <div className="muted small fav-card-sub">{p.market_name} · {fmtDate(p.date)}</div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function Overview() {
   const { data, loading, error, reload } = useApi("/api/overview");
 
@@ -134,6 +196,8 @@ export default function Overview() {
           ))}
         </div>
       </section>
+
+      <FavoritesSection data={data} />
 
       <section className="forecast-strip" aria-label="Prognosen">
         <SectionHead

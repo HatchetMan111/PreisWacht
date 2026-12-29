@@ -78,7 +78,7 @@ case "$cmd" in
     ;;
   create)
     id="${1:-}"; shift || true
-    hostname="preiswacht"; rootfs=""
+    hostname="AgrarPreis"; rootfs=""
     args=("$@")
     for ((i = 0; i < ${#args[@]}; i++)); do
       case "${args[$i]}" in
@@ -159,7 +159,7 @@ case "$cmd" in
             exit 1
           fi
           if [[ ! -f "$STATE/no_frontend" ]]; then touch "$STATE/$id.static"; fi
-          echo "1.0.1" > "$STATE/$id.version"
+          echo "1.1.0" > "$STATE/$id.version"
           printf 'PW_PORT=%s\nPW_DATA_DIR=/var/lib/preiswacht\n' "${PORT:-8850}" > "$STATE/$id.env"
           touch "$STATE/$id.service-active"
           echo "mock: setup-inner.sh ausgeführt (Port ${PORT:-?}, TZ ${TZ_NAME:-?}, Quelle ${SOURCE_TARBALL_URL:-?})"
@@ -508,7 +508,7 @@ assert_exit 0
 assert_out "Container 200 erstellt"
 assert_calls 1 "pct create 200 local:vztmpl/debian-13-standard_13.2-1_amd64.tar.zst"
 assert_no_calls "pveam download"
-assert_calls 1 "--hostname preiswacht"
+assert_calls 1 "--hostname AgrarPreis"
 assert_calls 1 "--cores 1"
 assert_calls 1 "--memory 1024"
 assert_calls 1 "--swap 512"
@@ -552,7 +552,7 @@ assert_out "Web-UI/API antwortet im Container"
 assert_out "Vom Host erreichbar: http://10.120.5.201:8850 (HTTP 200)"
 assert_out "PreisWacht ist bereit!"
 assert_out "Web-UI:      http://10.120.5.201:8850"
-assert_out "Version:     v1.0.1 (HatchetMan111/PreisWacht)"
+assert_out "Version:     v1.1.0 (HatchetMan111/PreisWacht)"
 assert_out "Ressourcen:  1 vCPU, 1024 MB RAM, 4 GB Disk (local-lvm)"
 assert_out "Update:"
 assert_out "Deinstall:"
@@ -670,9 +670,9 @@ set +e
 RC=$?
 set -e
 assert_exit 0
-assert_out "Container:  200 (preiswacht) – running"
+assert_out "Container:  200 (AgrarPreis) – running"
 assert_out "Service:    preiswacht läuft (Port 8850)"
-assert_out "Version:    PreisWacht v1.0.1"
+assert_out "Version:    PreisWacht v1.1.0"
 assert_out "Web-UI:     http://10.120.5.201:8850  (HTTP 200)"
 assert_out "Daten:      /var/lib/preiswacht (512K)"
 
