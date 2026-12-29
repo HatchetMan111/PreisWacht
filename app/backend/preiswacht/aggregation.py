@@ -108,6 +108,14 @@ def series_summary(s: dict, status_by_source: dict[str, str] | None = None) -> d
         change_abs = last_value - prev_value
         if prev_value:
             change_pct = (change_abs / prev_value) * 100.0
+    elif last_value is not None:
+        # Quellen wie VEZG melden die Veränderung zum Vorwert direkt (ohne zweite Beobachtung).
+        hint = (s.get("meta") or {}).get("change")
+        if isinstance(hint, (int, float)) and not isinstance(hint, bool):
+            change_abs = float(hint)
+            base = last_value - change_abs
+            if base:
+                change_pct = (change_abs / base) * 100.0
     src = s.get("source_id") or ""
     src_status = (status_by_source or {}).get(src, "pending")
     stale = src_status in {"stale", "error"} or _days_since(s.get("last_date")) > 120
@@ -248,9 +256,22 @@ def build_overview(store: Store, settings: Settings) -> dict:
             continue
         categories.append({"key": key, "name": name, "count": len(items), "products": items})
 
+    # Prognose-Teaser: Leitsorten zuerst, je Produkt nur eine Prognose (vielfältiger Überblick).
     forecasts = store.list_forecasts()
+    lead_order = {spec["product"]: idx for idx, spec in enumerate(LEAD_PRODUCTS)}
+
+    def _teaser_order(f: dict) -> tuple:
+        p = f.get("product_slug") or ""
+        return (0 if p in lead_order else 1, lead_order.get(p, 99),
+                f.get("product_name") or "", f.get("name") or "", f.get("market_slug") or "")
+
     forecast_teaser = []
-    for f in forecasts[:6]:
+    seen_products: set[str] = set()
+    for f in sorted(forecasts, key=_teaser_order):
+        product_key = f.get("product_slug") or f.get("name") or f.get("series_key")
+        if product_key in seen_products:
+            continue
+        seen_products.add(product_key)
         forecast_teaser.append({
             "product_slug": f.get("product_slug"),
             "product_name": f.get("product_name"),
@@ -260,8 +281,10 @@ def build_overview(store: Store, settings: Settings) -> dict:
             "last_price": f.get("last_price"),
             "unit": f.get("unit"),
             "change_end_pct": f.get("change_end_pct"),
-            "points": (f.get("points") or [])[:3],
+            "points": f.get("points") or [],
         })
+        if len(forecast_teaser) >= 6:
+            break
 
     outlook = load_outlook(settings.outlook_path)
     outlook_teaser = [
@@ -304,9 +327,11 @@ def _forecast_meta(store: Store) -> dict:
 
 def _sources_payload(store: Store, status_by_source: dict[str, str]) -> list[dict]:
     states = store.get_sources()
+    totals = store.source_totals()
     out = []
     for sid, spec in SOURCES.items():
         st = states.get(sid) or {}
+        tot = totals.get(sid) or {}
         out.append({
             "id": sid,
             "name": spec.get("name"),
@@ -317,6 +342,8 @@ def _sources_payload(store: Store, status_by_source: dict[str, str]) -> list[dic
             "last_attempt_unix": st.get("last_attempt_unix"),
             "last_error": st.get("last_error"),
             "last_count": st.get("last_count"),
+            "total_series": tot.get("series", 0),
+            "total_observations": tot.get("observations", 0),
         })
     return out
 
@@ -402,8 +429,10 @@ def build_product_detail(store: Store, product_slug: str, range_key: str = "1y")
         "product": {
             "slug": product_slug,
             "name": product_name,
-            "category": primary.get("category"),
-            "category_name": CATEGORY_NAMES.get(primary.get("category") or "", "Sonstiges"),
+            "category": PRODUCT_CATEGORY_OVERRIDES.get(product_slug) or primary.get("category"),
+            "category_name": CATEGORY_NAMES.get(
+                PRODUCT_CATEGORY_OVERRIDES.get(product_slug) or primary.get("category") or "", "Sonstiges"
+            ),
             "series_count": len(rows),
         },
         "primary": series_summary(primary, status_by_source),
@@ -411,6 +440,9 @@ def build_product_detail(store: Store, product_slug: str, range_key: str = "1y")
             "range": range_key if range_key in RANGE_DAYS else "1y",
             "series_slug": chart_row.get("slug"),
             "series_name": chart_row.get("name"),
+            "source_id": chart_row.get("source_id"),
+            "source_url": chart_row.get("source_url"),
+            "market_name": chart_row.get("market_name"),
             "unit": chart_row.get("unit"),
             "is_fallback": chart_row.get("slug") != primary.get("slug"),
             "points": points,
@@ -439,6 +471,7 @@ def build_forecasts(store: Store, *, q: str | None = None, frequency: str | None
                 continue
         d = dict(f)
         d["category"] = cat
+        d["category_name"] = CATEGORY_NAMES.get(cat, "Sonstiges")
         d["product_name"] = name
         # Endpunkt der Prognose (letzter Punkt) für schnelle Anzeige
         pts = d.get("points") or []

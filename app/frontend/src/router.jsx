@@ -16,7 +16,8 @@ export function RouterProvider({ children }) {
     if (replace) window.history.replaceState(null, "", to);
     else window.history.pushState(null, "", to);
     setPath(window.location.pathname + window.location.search);
-    window.scrollTo({ top: 0, behavior: "auto" });
+    // Filter-Updates (replace) dürfen die Scrollposition nicht zurücksetzen.
+    if (!replace) window.scrollTo({ top: 0, behavior: "auto" });
   }, []);
 
   return <RouterCtx.Provider value={{ path, navigate }}>{children}</RouterCtx.Provider>;
@@ -46,14 +47,26 @@ export function Link({ to, className, children, onClick, ...rest }) {
   );
 }
 
+function safeDecode(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch (e) {
+    return value;
+  }
+}
+
 export function parseQuery(search) {
   const out = {};
   const qs = (search || "").replace(/^\?/, "");
   if (!qs) return out;
   for (const part of qs.split("&")) {
-    const [k, v] = part.split("=");
+    if (!part) continue;
+    const idx = part.indexOf("=");
+    const rawKey = idx >= 0 ? part.slice(0, idx) : part;
+    const rawVal = idx >= 0 ? part.slice(idx + 1) : "";
+    const k = safeDecode(rawKey.replace(/\+/g, " "));
     if (!k) continue;
-    out[decodeURIComponent(k)] = decodeURIComponent((v || "").replace(/\+/g, " "));
+    out[k] = safeDecode(rawVal.replace(/\+/g, " "));
   }
   return out;
 }

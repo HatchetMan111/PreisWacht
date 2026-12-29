@@ -78,6 +78,14 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === "/api/export.csv") {
+    // CSV-Export nie im Cache halten (groß, immer aktuell gewünscht)
+    event.respondWith(fetch(request).catch(() => new Response(
+      "Offline – CSV-Export ist ohne Netzwerk nicht verfügbar.",
+      { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
+    )));
+    return;
+  }
   if (url.pathname.startsWith("/api/") || url.pathname === "/health") {
     event.respondWith(networkFirstApi(request));
     return;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ExternalLink, Info, TrendingUp } from "lucide-react";
 import { Link, useRouter } from "../router.jsx";
 import { useApi } from "../api.js";
@@ -62,11 +62,18 @@ function ProductForecastCard({ f }) {
 export default function Product({ slug }) {
   const [range, setRange] = useState("1y");
   const [showAllSeries, setShowAllSeries] = useState(false);
+  const [shownData, setShownData] = useState(null);
   const { path } = useRouter();
   const { data, loading, error, reload } = useApi(`/api/products/${encodeURIComponent(slug)}?range=${range}`);
 
-  if (loading && !data) return <LoadingBlock />;
-  if (error && !data) {
+  // Beim Zeitraumwechsel die bisherige Ansicht stehen lassen (kein Vollflächen-Spinner).
+  useEffect(() => {
+    if (data) setShownData(data);
+  }, [data]);
+  const view = data || shownData;
+
+  if (loading && !view) return <LoadingBlock />;
+  if (error && !view) {
     const notFound = /nicht gefunden|404/i.test(error);
     return (
       <div className="page">
@@ -75,9 +82,10 @@ export default function Product({ slug }) {
       </div>
     );
   }
-  if (!data) return null;
+  if (!view) return null;
 
-  const { product, primary, chart, series, forecasts } = data;
+  const { product, primary, chart, series, forecasts } = view;
+  const chartSource = chart.source_id || primary.source_id;
   const visibleSeries = showAllSeries ? series : series.slice(0, 12);
 
   return (
@@ -114,13 +122,13 @@ export default function Product({ slug }) {
         </div>
       </header>
 
-      <section className="panel chart-panel">
+      <section className={`panel chart-panel ${loading ? "is-loading" : ""}`} aria-busy={loading ? "true" : undefined}>
         <div className="chart-head">
           <div>
             <h2>Preisverlauf</h2>
             {chart.is_fallback ? (
               <p className="muted small">
-                Verlauf aus {chart.series_name} ({displayUnit(chart.unit)}), da die Leitsorte noch keine eigene Historie hat.
+                Verlauf aus {chart.series_name} ({sourceName(chartSource)}, {displayUnit(chart.unit)}), da die Leitsorte noch keine eigene Historie hat.
               </p>
             ) : (
               <p className="muted small">{chart.series_name} · {displayUnit(chart.unit)}</p>
@@ -142,7 +150,7 @@ export default function Product({ slug }) {
         </div>
         <PriceChart points={chart.points} unit={chart.unit} />
         <div className="chart-foot muted small">
-          {chart.points.length} Datenpunkte · Quelle: {sourceName(primary.source_id)} · {displayUnit(chart.unit)}
+          {chart.points.length} Datenpunkte · Quelle: {sourceName(chartSource)} · {displayUnit(chart.unit)}
         </div>
       </section>
 

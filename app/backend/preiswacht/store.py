@@ -9,6 +9,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
+from .util import normalize_unit
+
 SCHEMA_VERSION = 1
 
 SCHEMA = """
@@ -136,6 +138,18 @@ class Store:
             con.execute("PRAGMA synchronous=NORMAL")
             con.executescript(SCHEMA)
             con.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+
+    def normalize_stored_units(self) -> int:
+        """Bereinigt gespeicherte Einheiten idempotent (z. B. 'EUR/1 m³' → 'EUR/m³')."""
+        with self.conn() as con:
+            rows = con.execute("SELECT id, unit, currency FROM series WHERE unit IS NOT NULL").fetchall()
+            changed = 0
+            for r in rows:
+                unit = normalize_unit(r["unit"], r["currency"] or "EUR")
+                if unit and unit != r["unit"]:
+                    con.execute("UPDATE series SET unit = ? WHERE id = ?", (unit, r["id"]))
+                    changed += 1
+            return changed
 
     # ── Meta ────────────────────────────────────────────────────────────────
     def get_meta(self, key: str, default: str | None = None) -> str | None:
@@ -422,6 +436,20 @@ class Store:
                 "observations": con.execute("SELECT COUNT(*) AS c FROM observations").fetchone()["c"],
                 "forecasts": con.execute("SELECT COUNT(*) AS c FROM forecasts").fetchone()["c"],
             }
+
+    def source_totals(self) -> dict[str, dict]:
+        """Gespeicherter Datenbestand je Quelle: Reihen und Beobachtungen."""
+        with self.conn() as con:
+            rows = con.execute(
+                "SELECT s.source_id AS source_id, COUNT(DISTINCT s.id) AS series, "
+                " COUNT(o.series_id) AS observations "
+                "FROM series s LEFT JOIN observations o ON o.series_id = s.id "
+                "GROUP BY s.source_id"
+            ).fetchall()
+        return {
+            r["source_id"]: {"series": int(r["series"]), "observations": int(r["observations"])}
+            for r in rows
+        }
 
     def is_empty(self) -> bool:
         return self.counts()["series"] == 0

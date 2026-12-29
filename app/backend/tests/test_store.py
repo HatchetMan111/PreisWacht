@@ -73,6 +73,19 @@ def test_series_summary_change_and_stale():
     # alter Meldetag > 120 Tage → stale
     old = dict(row, last_date="2025-01-01")
     assert series_summary(old, {"husfarm": "ok"})["stale"] is True
+    # Quelle mit direkt gemeldeter Veränderung (VEZG): ein Punkt + meta.change
+    v = {
+        "slug": "vezg:schlachtschwein", "source_id": "vezg", "product_slug": "pork",
+        "product_name": "Schwein", "category": "vieh", "name": "VEZG", "market_name": "VEZG",
+        "unit": "EUR/kg", "last_value": 1.35, "prev_value": None, "last_date": "2026-12-21",
+        "meta": {"change": 0.03},
+    }
+    sv = series_summary(v, {"vezg": "ok"})
+    assert round(sv["change_abs"], 4) == 0.03
+    assert round(sv["change_pct"], 2) == 2.27  # 0,03 / (1,35-0,03) * 100
+    # Unplausibler/fehlender Hinweis → keine Änderung
+    assert series_summary(dict(v, meta={"change": "x"}), {"vezg": "ok"})["change_abs"] is None
+    assert series_summary(dict(v, meta={}), {"vezg": "ok"})["change_abs"] is None
 
 
 def test_choose_primary_prefers_german_official_and_penalizes_bio():
@@ -161,3 +174,36 @@ def test_schema_init_is_idempotent(settings):
     b = Store(settings.db_path)
     b.init_schema()
     assert b.is_empty()
+
+
+def test_source_totals(store):
+    from preiswacht.store import Store
+    tots = store.source_totals()
+    assert tots == {}
+    sid = store.upsert_series({
+        "slug": "s1", "source_id": "husfarm", "product_slug": "wheat", "product_name": "Weizen", "category": "getreide", "name": "Weizen",
+        "market_slug": "m", "market_name": "M", "country": "DE", "unit": "EUR/t", "currency": "EUR",
+    })
+    store.upsert_observations(sid, [("2026-12-01", 1.0, 1.0, 1.0, 0.001), ("2026-12-08", 2.0, 2.0, 2.0, 0.002)])
+    sid2 = store.upsert_series({
+        "slug": "s2", "source_id": "vezg", "product_slug": "pork", "product_name": "Schwein", "category": "vieh", "name": "Schwein",
+        "market_slug": "v", "market_name": "V", "country": "DE", "unit": "EUR/kg", "currency": "EUR",
+    })
+    store.upsert_observations(sid2, [("2026-12-21", 1.3, 1.3, 1.3, 1.3)])
+    tots = store.source_totals()
+    assert tots["husfarm"] == {"series": 1, "observations": 2}
+    assert tots["vezg"] == {"series": 1, "observations": 1}
+    assert tots.get("worldbank") is None
+
+
+def test_normalize_stored_units_is_idempotent(store):
+    sid = store.upsert_series({
+        "slug": "alt:holz", "source_id": "husfarm", "product_slug": "firewood",
+        "product_name": "Brennholz", "category": "forst", "name": "Brennholz",
+        "market_slug": "m", "market_name": "M", "country": "DE",
+        "unit": "EUR/1 stacked m³", "currency": "EUR",
+    })
+    assert store.normalize_stored_units() == 1
+    row = next(r for r in store.list_series_latest() if r["id"] == sid)
+    assert row["unit"] == "EUR/Ster"
+    assert store.normalize_stored_units() == 0

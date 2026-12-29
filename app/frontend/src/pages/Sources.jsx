@@ -1,7 +1,7 @@
 import { ExternalLink, Info, RefreshCw } from "lucide-react";
 import { useApi } from "../api.js";
 import { ErrorBox, LoadingBlock, PageHeader, SourceBadge, StatusPill } from "../components/ui.jsx";
-import { fmtDateTime, relTime } from "../format.js";
+import { fmtCount, fmtDateTime, relTime } from "../format.js";
 
 export default function Sources() {
   const { data, loading, error, reload } = useApi("/api/sources");
@@ -43,9 +43,12 @@ export default function Sources() {
                 <strong>{s.last_success_unix ? `${fmtDateTime(s.last_success_unix)} (${relTime(s.last_success_unix)})` : "–"}</strong>
               </div>
               <div>
-                <span className="muted small">Datensätze beim letzten Abruf</span>
-                <strong>{s.last_count ?? 0}</strong>
+                <span className="muted small">Datenbestand</span>
+                <strong>{fmtCount(s.total_observations)} Werte · {fmtCount(s.total_series)} Reihen</strong>
               </div>
+            </div>
+            <div className="muted small">
+              Letzter Abruf: {fmtCount(s.last_count ?? 0)} neue bzw. aktualisierte Werte
             </div>
             {s.last_error && (
               <div className="sc-error">
@@ -88,7 +91,7 @@ export default function Sources() {
                   <td className="nowrap">{fmtDateTime(r.finished_unix || r.started_unix)}</td>
                   <td><SourceBadge sourceId={r.source_id} /></td>
                   <td>{r.ok ? <StatusPill status="ok" label="OK" /> : <StatusPill status="error" label="Fehler" />}</td>
-                  <td className="num">{r.count ?? 0}</td>
+                  <td className="num">{fmtCount(r.count ?? 0)}</td>
                   <td className="muted small cell-error">{r.error || "–"}</td>
                 </tr>
               ))}

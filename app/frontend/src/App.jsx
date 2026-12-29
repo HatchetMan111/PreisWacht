@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Compass, Database, LayoutDashboard, ListFilter, Moon, Sun, TrendingUp, WifiOff,
 } from "lucide-react";
 import { Link, RouterProvider, useRouter } from "./router.jsx";
 import { useApi, useOnline } from "./api.js";
 import { StatusPill } from "./components/ui.jsx";
-import { fmtDateTime } from "./format.js";
+import { fmtCount, fmtDateTime } from "./format.js";
 import Overview from "./pages/Overview.jsx";
 import Prices from "./pages/Prices.jsx";
 import Product from "./pages/Product.jsx";
@@ -59,6 +59,14 @@ function Brand({ compact = false }) {
   );
 }
 
+function safeDecode(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch (e) {
+    return value;
+  }
+}
+
 function NotFound() {
   return (
     <div className="page">
@@ -76,15 +84,34 @@ function Shell() {
   const [theme, setTheme] = useTheme();
   const online = useOnline();
   const meta = useApi("/api/meta");
+  const reloadMetaRef = useRef(meta.reload);
+  reloadMetaRef.current = meta.reload;
+
+  // Meta regelmäßig und beim Zurückkehren in den Tab aktualisieren (Datenstand/Status).
+  useEffect(() => {
+    const tick = () => reloadMetaRef.current();
+    const timer = window.setInterval(tick, 5 * 60 * 1000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("online", tick);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("online", tick);
+    };
+  }, []);
 
   const status = useMemo(() => {
+    if (!online) return { key: "stale", label: "Offline" };
     const sources = meta.data?.sources || [];
     if (!sources.length) return { key: "pending", label: "Lade Status …" };
     if (sources.some((s) => s.status === "error")) return { key: "error", label: "Quellenfehler" };
     if (sources.some((s) => s.status === "stale")) return { key: "stale", label: "Teilweise veraltet" };
     if (sources.some((s) => s.status === "pending")) return { key: "pending", label: "Daten werden geladen" };
     return { key: "ok", label: "Daten aktuell" };
-  }, [meta.data]);
+  }, [meta.data, online]);
 
   const lastSuccess = useMemo(() => {
     const times = (meta.data?.sources || []).map((s) => s.last_success_unix || 0);
@@ -95,7 +122,7 @@ function Shell() {
   if (pathname === "/") page = <Overview />;
   else if (pathname === "/preise") page = <Prices />;
   else if (pathname.startsWith("/produkt/")) {
-    const slug = decodeURIComponent(pathname.slice("/produkt/".length).replace(/\/+$/, ""));
+    const slug = safeDecode(pathname.slice("/produkt/".length).replace(/\/+$/, ""));
     page = <Product slug={slug} key={slug} />;
   } else if (pathname === "/prognosen") page = <Forecasts />;
   else if (pathname === "/ausblick") page = <Outlook />;
@@ -117,6 +144,7 @@ function Shell() {
 
   return (
     <div className="app">
+      <a href="#main" className="skip-link">Zum Inhalt springen</a>
       <aside className="sidebar">
         <Brand />
         <nav className="side-nav" aria-label="Hauptnavigation">
@@ -139,7 +167,7 @@ function Shell() {
           </div>
           <div className="ss-meta">
             <span>Stand: {lastSuccess ? fmtDateTime(lastSuccess) : "–"}</span>
-            <span>{meta.data?.counts ? `${meta.data.counts.products} Produkte · ${meta.data.counts.series} Reihen` : ""}</span>
+            <span>{meta.data?.counts ? `${fmtCount(meta.data.counts.products)} Produkte · ${fmtCount(meta.data.counts.series)} Reihen` : ""}</span>
             {meta.data?.version && <span className="muted">Version {meta.data.version}</span>}
           </div>
         </div>
@@ -161,7 +189,7 @@ function Shell() {
           </div>
         )}
 
-        <main className="main">
+        <main className="main" id="main">
           <div className="top-strip">
             <div className="top-strip-status">
               <StatusPill status={status.key} label={status.label} />
@@ -177,7 +205,7 @@ function Shell() {
 
           <footer className="app-footer">
             <div>
-              <strong>PreisWacht</strong> · Agrarpreise & Prognosen · Version {meta.data?.version || "1.0.0"}
+              <strong>PreisWacht</strong> · Agrarpreise & Prognosen · Version {meta.data?.version || "1.0.1"}
             </div>
             <div className="muted small">
               Daten: Husfarm (CC BY 4.0), EU Agri-food Data Portal, VEZG, World Bank Pink Sheet. Keine Anlage- oder Handelsberatung.

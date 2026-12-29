@@ -347,7 +347,11 @@ def test_eu_refresh_falls_back_to_short_window(settings, store):
     assert res["errors"] == []
     assert res["count"] > 1000
     assert len(fc.calls) == 11  # 5 Fehlversuche + 5 Fallbacks (365 Tage) + Dünger
-    assert sum(1 for u in fc.calls if "fertiliser/prices?years=" in u) == 1
+    fert_calls = [u for u in fc.calls if "fertiliser/prices?years=" in u]
+    assert len(fert_calls) == 1
+    from datetime import date
+    for y in range(date.today().year - 3, date.today().year + 1):
+        assert f"years={y}" in fert_calls[0]
     counts = store.counts()
     assert counts["series"] > 50
     # Vollständiger Lauf gilt als abgeschlossen, wenn keine Fehler auftraten

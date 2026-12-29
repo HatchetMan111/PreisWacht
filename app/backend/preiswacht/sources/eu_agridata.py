@@ -314,6 +314,7 @@ def refresh(settings: Settings, store: Store, client: PoliteClient, *, full: boo
     m_start, m_end = _date_range(monthly_days)
     fb_start, fb_end = _date_range(365)
     c = "memberStateCodes=DE"
+    fert_years = "&".join(f"years={y}" for y in range(date.today().year - 3, date.today().year + 1))
 
     # (Name, URL, Fallback-URL bei Fehlern mit großem Zeitraum, Parser)
     jobs = [
@@ -327,7 +328,7 @@ def refresh(settings: Settings, store: Store, client: PoliteClient, *, full: boo
          f"{API_BASE}/dairy/prices?{c}&beginDate={fb_start}&endDate={fb_end}", parse_dairy),
         ("rawMilk", f"{API_BASE}/rawMilk/prices?{c}&beginDate={m_start}&endDate={m_end}",
          f"{API_BASE}/rawMilk/prices?{c}&beginDate={fb_start}&endDate={fb_end}", parse_raw_milk),
-        ("fertiliser", f"{API_BASE}/fertiliser/prices?years=2023&years=2024&years=2025&years=2026",
+        ("fertiliser", f"{API_BASE}/fertiliser/prices?{fert_years}",
          None, parse_fertiliser),
     ]
     ok_jobs = 0

@@ -1,6 +1,7 @@
 import { ExternalLink, Info, TrendingUp } from "lucide-react";
 import { useApi } from "../api.js";
 import { ErrorBox, LoadingBlock, PageHeader } from "../components/ui.jsx";
+import { fmtDate } from "../format.js";
 
 export default function Outlook() {
   const { data, loading, error, reload } = useApi("/api/outlook");
@@ -58,7 +59,7 @@ export default function Outlook() {
         <div>
           <strong>Hinweis:</strong> Diese Projektionen sind langfristige Trendszenarien, keine kurzfristigen Preisprognosen.
           Die Zahlen sind gerundet aus den Veröffentlichungen übernommen; maßgeblich sind die verlinkten Originalberichte.
-          Stand der Kuratierung: {data.as_of || "–"}.
+          Stand der Kuratierung: {fmtDate(data.as_of)}.
         </div>
       </div>
     </div>

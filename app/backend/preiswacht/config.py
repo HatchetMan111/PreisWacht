@@ -55,7 +55,7 @@ SOURCES: dict[str, dict] = {
         "api_url": "https://husfarm.com/api/",
         "license": "CC BY 4.0",
         "attribution": "Source: Husfarm (husfarm.com)",
-        "description": "Großhandels- und Agrarpreise aus DE/AT/CH sowie ausge-wählte EU-/Welt-Benchmarks; wöchentliche und monatliche Prognosen.",
+        "description": "Großhandels- und Agrarpreise aus DE/AT/CH sowie ausgewählte EU-/Welt-Benchmarks; wöchentliche und monatliche Prognosen.",
         "stale_after": 3 * 3600,
         "interval": 3600,
     },
@@ -136,7 +136,7 @@ COUNTRY_NAMES = {
 # ── Kategorien ───────────────────────────────────────────────────────────────
 CATEGORIES: list[tuple[str, str]] = [
     ("getreide", "Getreide & Ölsaaten"),
-    ("vieh", "Fleisch & Vieh"),
+    ("vieh", "Fleisch, Vieh & Fisch"),
     ("milch", "Milch & Eier"),
     ("futtermittel", "Futtermittel"),
     ("duenger", "Dünger & Energie"),
@@ -283,7 +283,8 @@ _CATEGORY_DEFAULT_SLUGS = {
     "vieh": (
         "beef pork piglet sows calf chicken chicken-carcass lamb mutton veal turkey duck goose "
         "rabbit horse goat ham sausage salami boiling-fowl beef-filet pate chicken-feet "
-        "chicken-giblets donkey cock domestic-fowl guineafowl pigeon quail foie-gras polony tripe"
+        "chicken-giblets donkey cock domestic-fowl guineafowl pigeon quail foie-gras polony tripe "
+        "carp trout"
     ),
     "milch": (
         "milk butter cheese milk-powder whey cream yoghurt chicken-egg honey buttermilk curd kefir "
@@ -356,6 +357,8 @@ LEAD_PRODUCTS: list[dict] = [
 # Bevorzugte Preisreihen für die Leitsorten (Markt-Slug → Bonus)
 PREFERRED_MARKETS = {
     "vezg-producer-reference": 120,
+    "eu-agridata-de": 105,
+    "eu-agridata-eu": 60,
     "eu-price-reporting-germany": 100,
     "statistik-austria-producer-survey": 80,
     "eu-price-reporting-austria": 75,

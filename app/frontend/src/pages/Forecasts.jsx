@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ExternalLink, Info, Search, TrendingUp, X } from "lucide-react";
 import { useApi } from "../api.js";
+import { Link } from "../router.jsx";
 import {
   ChangeBadge, EmptyState, ErrorBox, LoadingBlock, PageHeader, SectionHead, Value,
 } from "../components/ui.jsx";
@@ -98,9 +99,15 @@ export default function Forecasts() {
   const categories = useMemo(() => {
     const map = new Map();
     for (const f of data?.forecasts || []) {
-      if (f.category) map.set(f.category, (map.get(f.category) || 0) + 1);
+      if (!f.category) continue;
+      const prev = map.get(f.category);
+      map.set(f.category, {
+        key: f.category,
+        name: f.category_name || prev?.name || f.category,
+        count: (prev?.count || 0) + 1,
+      });
     }
-    return [...map.entries()].sort((a, b) => b[1] - a[1]);
+    return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "de"));
   }, [data]);
 
   const items = useMemo(() => {
@@ -184,8 +191,8 @@ export default function Forecasts() {
             <span className="sr-only">Kategorie</span>
             <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Kategorie">
               <option value="">Alle Kategorien</option>
-              {categories.map(([key, count]) => (
-                <option key={key} value={key}>{key} ({count})</option>
+              {categories.map((c) => (
+                <option key={c.key} value={c.key}>{c.name} ({c.count})</option>
               ))}
             </select>
           </label>
@@ -195,7 +202,14 @@ export default function Forecasts() {
       <div className="result-count muted">{items.length} Prognosen</div>
 
       {items.length === 0 ? (
-        <EmptyState title="Keine Prognosen gefunden" text="Filter oder Suche anpassen." />
+        <div className="empty-stack">
+          <EmptyState title="Keine Prognosen gefunden" text="Filter oder Suche anpassen." />
+          {(q || freq || category) && (
+            <button type="button" className="btn btn-outline" onClick={() => { setQ(""); setFreq(""); setCategory(""); }}>
+              Filter zurücksetzen
+            </button>
+          )}
+        </div>
       ) : (
         <div className="forecast-grid">
           {items.map((f, i) => (
@@ -209,7 +223,7 @@ export default function Forecasts() {
         <div>
           <strong>Wichtig:</strong> Prognosen sind statistische Schätzungen mit Unsicherheitsband – keine Garantie und keine
           Anlage- oder Handelsberatung. Langfristige Projektionen findest du unter{" "}
-          <a href="/ausblick" className="text-link">Ausblick</a>.
+          <Link to="/ausblick" className="text-link">Ausblick</Link>.
         </div>
       </div>
     </div>

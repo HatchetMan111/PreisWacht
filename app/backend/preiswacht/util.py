@@ -132,28 +132,35 @@ def normalize_unit(unit: str | None, currency: str = "EUR") -> str:
 
     def suffix_for(s: str) -> str | None:
         s = s.strip().strip("/").strip()
+        s = re.sub(r"^1\s+", "", s)
         if s in {"ton", "tonne", "tonnes", "t", "mt"}:
             return "t"
         if s in {"100kg", "100 kg", "dt", "100 kg carcass weight", "100 kg live weight"}:
             return "100 kg"
-        if s in {"kg", "1 kg", "kilogram", "kilogramm"}:
+        if s in {"kg", "kilogram", "kilogramm"}:
             return "kg"
-        if s in {"kg carcass weight", "1 kg carcass weight", "carcass weight", "kg sg", "1 kg sg", "kg schlachtgewicht"}:
+        if s in {"kg carcass weight", "carcass weight", "kg sg", "kg schlachtgewicht"}:
             return "kg SG"
-        if s in {"kg live weight", "1 kg live weight", "live weight", "kg lg", "1 kg lg"}:
+        if s in {"kg live weight", "live weight", "kg lg"}:
             return "kg LG"
-        if s in {"head", "1 head", "piece", "stück", "stueck", "unit", "1 unit"}:
+        if s in {"head", "piece", "pieces", "stück", "stueck", "unit", "units"}:
             return "Stück"
-        if s in {"l", "liter", "litre", "1 l"}:
+        if s in {"bunch", "bunches", "bund"}:
+            return "Bund"
+        if s in {"l", "liter", "litre"}:
             return "l"
-        if s in {"m3", "cubic meter"}:
+        if s in {"m3", "m³", "cbm", "cubic meter", "cubic metre"}:
             return "m³"
+        if s in {"stacked m3", "stacked m³", "ster", "raummeter", "rm"}:
+            return "Ster"
         if s in {"bbl", "barrel"}:
             return "bbl"
-        if s in {"mmbtu", "mmbtu"}:
+        if s in {"mmbtu"}:
             return "mmbtu"
         if s in {"dozen"}:
             return "Dutzend"
+        if s in {"us gallon", "gallon", "gal"}:
+            return "gal"
         return None
 
     if "/" in t:

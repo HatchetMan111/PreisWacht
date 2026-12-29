@@ -56,6 +56,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         store.init_schema()
+        try:
+            fixed = store.normalize_stored_units()
+            if fixed:
+                logger.info("Einheiten normalisiert: %d Serien", fixed)
+        except Exception:  # Migration darf den Start nie verhindern
+            logger.exception("Normalisierung der Einheiten fehlgeschlagen")
         await scheduler.start()
         try:
             yield
@@ -185,7 +191,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         writer = csv.writer(buf, delimiter=";")
         writer.writerow([
             "Produkt", "Kategorie", "Markt", "Land", "Bezeichnung", "Einheit",
-            "Wert", "Datum", "Vortag", "Änderung %", "Quelle", "Quell-URL", "Status",
+            "Wert", "Datum", "Vorwert", "Vorwert-Datum", "Änderung %", "Quelle", "Quell-URL", "Status",
         ])
         for r in sorted(rows, key=lambda x: ((x.get("product_name") or ""), (x.get("name") or ""))):
             if r.get("last_value") is None:
@@ -194,7 +200,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             writer.writerow([
                 s["product_name"], s["category"], s["market_name"] or "", s["country"] or "",
                 s["name"] or "", s["unit"] or "", str(s["value"]).replace(".", ","),
-                s["date"] or "", s["prev_date"] or "",
+                s["date"] or "",
+                "" if s["prev_value"] is None else str(s["prev_value"]).replace(".", ","),
+                s["prev_date"] or "",
                 "" if s["change_pct"] is None else f"{s['change_pct']:.2f}".replace(".", ","),
                 s["source_id"] or "", s["source_url"] or "", "stale" if s["stale"] else "ok",
             ])

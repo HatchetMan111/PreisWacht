@@ -77,6 +77,29 @@ Das Update ersetzt Backend, Frontend und `data/outlook.json`, behält aber `/var
 - **Design:** Hell/Dunkel-Umschalter, responsive 320–1920 px, Sidebar am Desktop, Bottom-Navigation am Smartphone, Tastaturfokus sichtbar.
 - **PWA:** Manifest, Icons 192/512/maskable, Apple-Touch-Icon, Service Worker mit App-Shell-Precache, API-GETs network-first mit Cache-Fallback (**teilweise offline**: letzter Stand mit Offline-Banner, keine erfundenen Daten).
 
+### Bugfix- und UI-Pass (v1.0.1, 29.12.2026)
+
+**Daten und Backend**
+- **CSV-Export korrigiert:** eigene Spalten `Vorwert` und `Vorwert-Datum`; zuvor stand in der Spalte „Vortag" nur das Datum und der Vorwert fehlte. Header und Zeilen sind jetzt konsistent (14 Spalten inkl. Quelle, URL und Status).
+- **Einheiten bereinigt und migriert:** `EUR/1 m³` → `EUR/m³`, `EUR/1 piece` → `EUR/Stück`, `EUR/1 stacked m³` → `EUR/Ster`, `EUR/bunch` → `EUR/Bund`, `USD/US gallon` → `USD/gal`; `normalize_unit` kennt zusätzlich m³/Ster/Stück/Bund/gal/bbl/mmbtu/Dutzend. Beim Start werden bestehende Serien einmalig idempotent normalisiert (Live-Datenbank: 180 Serien).
+- **Amtliche EU-Reihen als Leitnotierung:** `eu-agridata-de` (105) bzw. `eu-agridata-eu` (60) stehen vor der Husfarm-Spiegelung; VEZG bleibt für Schwein/Ferkel führend. Dadurch zeigen Getreide, Milch und Fleisch die amtliche deutsche Reihe statt des Mirrors.
+- **VEZG-Veränderung aus `meta.change`:** Einzelpunkt-Quellen (VEZG) zeigen die gemeldete Wochenveränderung (z. B. Ferkel +3,2 %) statt leerer Änderung.
+- **Prognose-Teaser auf der Übersicht:** Leitsorten zuerst, höchstens eine Prognose je Produkt, vollständige Prognosepunkte statt der ersten drei.
+- **Prognosen-API:** `category_name` in Deutsch; Kategorie „Fleisch, Vieh & Fisch" enthält auch Karpfen/Forelle; Produktdetail nutzt die tatsächlich gezeichnete Chartreihe für Quellenangabe/URL/Markt (z. B. EU-Agridata Klasse E beim Schweine-Fallback).
+- **Quellen-API:** gespeicherter Datenbestand je Quelle (`total_series`, `total_observations`) zusätzlich zum letzten Abrufzähler.
+- **EU-Agridata-Dünger:** Abfragejahre werden dynamisch gebildet (aktuelles Jahr minus 3 bis aktuelles Jahr) statt fester Liste 2023–2026.
+- **CSV im Service Worker:** `/api/export.csv` wird nie gecacht und liefert offline einen klaren Hinweis.
+
+**UI/UX und Barrierefreiheit**
+- **`/preise`:** Suche und Kategorie sind mit der URL synchron (`?q=…&category=…`, teilbar, Zurück/Vorwärts funktioniert, Replace ohne Scrollsprung); „Suche löschen" setzt die URL zurück.
+- **Tastatur:** Favoriten-Button in Tabellenzeilen reagiert mit Enter/Space nur auf den Favoriten (navigiert nicht mehr in die Zeile); Zeilen selbst öffnen mit Enter/Space; Preis-Chart ist per Tab fokussierbar und mit Pfeiltasten/Home/End/Escape ablesbar.
+- **Mobil:** Preis-Karten nutzen einen gestreckten Link (ganze Karte klickbar), der Favoritenstern liegt darüber und bleibt separat bedienbar (kein `<button>` mehr in `<a>`).
+- **Produktdetail:** Beim Zeitraumwechsel bleibt die bisherige Ansicht stehen (dezente Lade-Deckkraft statt Vollflächen-Spinner); Chartquelle wird korrekt genannt.
+- **Prognosen:** Kategorienfilter zeigt deutsche Namen; leere Trefferliste bietet „Filter zurücksetzen"; Link zum Ausblick nutzt den internen Router.
+- **Übersicht/Quellen/Ausblick:** Tausendertrennung bei großen Zahlen; Quellenkarte zeigt Datenbestand (Werte · Reihen) und letzten Abruf; Ausblick-Datum im deutschen Format.
+- **App-Rahmen:** Skip-Link „Zum Inhalt springen", `ErrorBoundary` mit verständlichem Fallback, sicheres URL-Decoding, Theme-Initialisierung vor dem ersten Rendern (kein Hell/Dunkel-Aufblitzen), Meta-Aktualisierung alle 5 Minuten und beim Tab-Wechsel, Offline-Pill zeigt „Offline".
+- **Barrierefreie Details:** sichtbarer Fokus für Chart/Skip-Link, `aria-busy` beim Laden, SR-only-Label der Sortierung.
+
 ### API
 
 | Endpunkt | Inhalt |
@@ -145,7 +168,7 @@ PreisWacht-Proxmox/
 ├── deploy/preiswacht.service      # systemd-Unit (Quelle der Wahrheit)
 ├── app/backend/preiswacht/        # FastAPI + Scheduler + Store + Adapter
 │   ├── sources/{husfarm,eu_agridata,vezg,worldbank}.py
-│   └── tests/                     # pytest (91 Tests, Fixtures offline)
+│   └── tests/                     # pytest (105 Tests, Fixtures offline)
 ├── app/frontend/                  # React 18 + Vite, dist/ vorgebaut
 ├── data/outlook.json              # kuratierter Langfrist-Ausblick
 ├── harness/{run.sh,ui_check.py}   # Mock-PVE-Harness + Playwright-UI-Check
@@ -157,10 +180,11 @@ PreisWacht-Proxmox/
 
 | Prüfung | Ergebnis |
 |---|---|
-| `pytest` (Backend, offline mit Fixtures) | **92 passed** |
+| `pytest` (Backend, offline mit Fixtures) | **105 passed** |
 | `bash -n` + `shellcheck -S warning` (Installer, Harness) | **0 Fehler** |
 | Mock-PVE-Harness (`bash harness/run.sh`) | **200 passed / 0 failed** |
 | Playwright-UI-Check (`harness/ui_check.py`, 7 Routen × 320–1920 px, PWA, Offline) | **217 passed / 0 failed / 0 Hinweise** (lokal und live) |
+| Gezielter Playwright-Audit (URL-Sync, Tastatur/Favoriten, Einheiten, Quellen, Kategorien, Mobile-Karten) | **25/25 passed** |
 | Live-Test auf ProxSmartHome (10.120.1.11) | **grün** – siehe unten |
 
 ### Community-Scripts-Check (Phase 1)

@@ -1,5 +1,9 @@
-export function fmtNumber(value, maxDigits) {
+export function fmtCount(value) {
   if (value === null || value === undefined || Number.isNaN(Number(value))) return "–";
+  return new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 }).format(Number(value));
+}
+
+export function fmtNumber(value, maxDigits) {  if (value === null || value === undefined || Number.isNaN(Number(value))) return "–";
   const v = Number(value);
   const a = Math.abs(v);
   let d = maxDigits;

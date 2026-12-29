@@ -33,7 +33,7 @@ def test_api_meta(client):
     assert r.status_code == 200
     assert r.headers["cache-control"] == "no-store"
     data = r.json()
-    assert data["version"] == "1.0.0"
+    assert data["version"] == "1.0.1"
     assert data["counts"]["products"] == 3
     assert {s["id"] for s in data["sources"]} == {"husfarm", "eu_agridata", "vezg", "worldbank"}
     status = {s["id"]: s["status"] for s in data["sources"]}
@@ -57,6 +57,10 @@ def test_overview(client):
     assert cats["vieh"]["count"] == 1
     assert len(data["outlook_teaser"]) == 2
     assert len(data["forecast_teaser"]) >= 1
+    teaser_products = [f["product_slug"] for f in data["forecast_teaser"]]
+    assert len(teaser_products) == len(set(teaser_products))  # je Produkt nur eine Prognose
+    assert all(f["points"] for f in data["forecast_teaser"])
+    assert len(data["kpis"]) == 3 and all("spark" in k for k in data["kpis"])
 
 
 def test_products_listing_filters(client):
@@ -93,6 +97,9 @@ def test_product_detail_wheat(client):
     assert d["primary"]["value"] == 264.5
     assert d["chart"]["range"] == "1y"
     assert d["chart"]["is_fallback"] is False
+    assert d["chart"]["source_id"] == "eu_agridata"
+    assert d["chart"]["market_name"] == "EU-Agridata (Deutschland, amtlich)"
+    assert d["product"]["category_name"] == "Getreide & Ölsaaten"
     assert [p["date"] for p in d["chart"]["points"]] == ["2026-12-07", "2026-12-14"]
     assert len(d["series"]) == 1
     assert d["forecasts"] == []
@@ -128,6 +135,7 @@ def test_forecasts(client):
     assert milk["end_period"] and milk["end_mid"] is not None
     assert milk["horizon_periods"] == 3
     assert milk["category"] == "milch"
+    assert milk["category_name"] == "Milch & Eier"
     # Filter
     assert client.get("/api/forecasts?frequency=monthly").json()["count"] == 3
     assert client.get("/api/forecasts?frequency=weekly").json()["count"] == 0
@@ -153,6 +161,13 @@ def test_sources(client):
     hus = next(s for s in data["sources"] if s["id"] == "husfarm")
     assert hus["status"] == "ok" and hus["last_count"] == 42
     assert hus["license"] == "CC BY 4.0"
+    assert hus["total_series"] == 1 and hus["total_observations"] == 2
+    eu = next(s for s in data["sources"] if s["id"] == "eu_agridata")
+    assert eu["total_observations"] == 2
+    vezg = next(s for s in data["sources"] if s["id"] == "vezg")
+    assert vezg["total_series"] == 1 and vezg["total_observations"] == 1
+    wb = next(s for s in data["sources"] if s["id"] == "worldbank")
+    assert wb["total_series"] == 0 and wb["total_observations"] == 0
     assert data["counts"]["forecasts"] == 3
 
 
@@ -164,11 +179,16 @@ def test_export_csv(client):
     assert r.content.startswith(b"\xef\xbb\xbf")
     rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig")), delimiter=";"))
     assert rows[0][0] == "Produkt" and rows[0][-1] == "Status"
+    assert "Vorwert-Datum" in rows[0] and "Änderung %" in rows[0]
     body = {row[0]: row for row in rows[1:]}
     assert "Weizen" in body and "Raps" in body and "Schweinefleisch" in body
-    assert body["Weizen"][9] == "5,80"  # (264,5-250,0)/250,0*100
+    weizen = body["Weizen"]
+    assert weizen[6] == "264,5" and weizen[7] == "2026-12-14"
+    assert weizen[8] == "250,0" and weizen[9] == "2026-12-07"
+    assert weizen[10] == "5,80"  # (264,5-250,0)/250,0*100
+    assert weizen[11] == "eu_agridata" and weizen[13] == "ok"
     assert body["Raps"][6] == "525,0"
-    assert body["Weizen"][-1] == "ok"
+    assert body["Raps"][8] == "505,0" and body["Raps"][9] == "2026-12-01"
 
 
 def test_security_headers(client):

@@ -99,6 +99,26 @@ export default function PriceChart({ points, unit, compact = false }) {
     setActive(null);
   }, [points]);
 
+  const onKeyDown = (evt) => {
+    if (!geom || !geom.coords.length) return;
+    const last = geom.coords.length - 1;
+    if (evt.key === "ArrowRight" || evt.key === "ArrowLeft") {
+      evt.preventDefault();
+      setActive((cur) => {
+        if (cur === null) return evt.key === "ArrowRight" ? 0 : last;
+        return Math.min(last, Math.max(0, cur + (evt.key === "ArrowRight" ? 1 : -1)));
+      });
+    } else if (evt.key === "Home") {
+      evt.preventDefault();
+      setActive(0);
+    } else if (evt.key === "End") {
+      evt.preventDefault();
+      setActive(last);
+    } else if (evt.key === "Escape") {
+      setActive(null);
+    }
+  };
+
   const onMove = (evt) => {
     if (!geom || !svgRef.current) return;
     const rect = svgRef.current.getBoundingClientRect();
@@ -136,11 +156,14 @@ export default function PriceChart({ points, unit, compact = false }) {
         width="100%"
         height={height}
         role="img"
-        aria-label={`Preisverlauf in ${displayUnit(unit)}`}
+        tabIndex={0}
+        aria-label={`Preisverlauf in ${displayUnit(unit)} – mit Pfeiltasten Werte ablesen`}
         onPointerMove={onMove}
         onPointerDown={onMove}
         onPointerLeave={() => setActive(null)}
         onPointerCancel={() => setActive(null)}
+        onKeyDown={onKeyDown}
+        onBlur={() => setActive(null)}
       >
         <defs>
           <linearGradient id={`area-${gradId}`} x1="0" y1="0" x2="0" y2="1">

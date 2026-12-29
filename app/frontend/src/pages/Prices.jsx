@@ -7,10 +7,26 @@ import {
 } from "../components/ui.jsx";
 import { fmtDate } from "../format.js";
 
+function valueKey(p) {
+  return p.eur_per_kg !== null && p.eur_per_kg !== undefined ? Number(p.eur_per_kg) : null;
+}
+
+// Einheitenübergreifend nur über das €/kg-Äquivalent vergleichen; ohne Äquivalent ans Ende.
+function compareValue(dir) {
+  return (a, b) => {
+    const av = valueKey(a);
+    const bv = valueKey(b);
+    if (av === null && bv === null) return ((a.value ?? 0) - (b.value ?? 0)) * dir;
+    if (av === null) return 1;
+    if (bv === null) return -1;
+    return (av - bv) * dir;
+  };
+}
+
 const SORTS = {
   name: { label: "Name (A–Z)", fn: (a, b) => (a.name || "").localeCompare(b.name || "", "de") },
-  value_desc: { label: "Wert (hoch → niedrig)", fn: (a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity) },
-  value_asc: { label: "Wert (niedrig → hoch)", fn: (a, b) => (a.value ?? Infinity) - (b.value ?? Infinity) },
+  value_desc: { label: "Wert (€/kg-Äquivalent, hoch → niedrig)", fn: compareValue(-1) },
+  value_asc: { label: "Wert (€/kg-Äquivalent, niedrig → hoch)", fn: compareValue(1) },
   change_desc: { label: "Änderung (hoch → niedrig)", fn: (a, b) => (b.change_pct ?? -Infinity) - (a.change_pct ?? -Infinity) },
   change_asc: { label: "Änderung (niedrig → hoch)", fn: (a, b) => (a.change_pct ?? Infinity) - (b.change_pct ?? Infinity) },
   date_desc: { label: "Stand (neueste zuerst)", fn: (a, b) => String(b.date || "").localeCompare(String(a.date || "")) },
@@ -19,24 +35,40 @@ const SORTS = {
 export default function Prices() {
   const { path, navigate } = useRouter();
   const query = parseQuery(path.split("?")[1] || "");
-  const [category, setCategory] = useState(query.category || "");
-  const [q, setQ] = useState(query.q || "");
+  const queryCat = query.category || "";
+  const queryQ = query.q || "";
+  const [category, setCategory] = useState(queryCat);
+  const [q, setQ] = useState(queryQ);
   const [sort, setSort] = useState("name");
   const [onlyFav, setOnlyFav] = useState(false);
   const [favs, toggleFav] = useFavorites();
   const { data, loading, error, reload } = useApi("/api/products");
+  const qTrim = q.trim();
+
+  // URL → Zustand (Zurück/Vorwärts, Deep-Links)
+  useEffect(() => {
+    setCategory(queryCat);
+  }, [queryCat]);
 
   useEffect(() => {
-    setCategory(query.category || "");
-  }, [query.category]);
+    setQ(queryQ);
+  }, [queryQ]);
+
+  // Zustand → URL (teilbar, replace ohne Scrollsprung)
+  useEffect(() => {
+    if (queryCat === category && queryQ === qTrim) return undefined;
+    const timer = window.setTimeout(() => {
+      const params = new URLSearchParams();
+      if (category) params.set("category", category);
+      if (qTrim) params.set("q", qTrim);
+      const qs = params.toString();
+      navigate(qs ? `/preise?${qs}` : "/preise", { replace: true });
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [category, qTrim, queryCat, queryQ, navigate]);
 
   const chooseCategory = (key) => {
     setCategory(key);
-    const params = new URLSearchParams();
-    if (key) params.set("category", key);
-    if (q) params.set("q", q);
-    const qs = params.toString();
-    navigate(qs ? `/preise?${qs}` : "/preise", { replace: true });
   };
 
   const counts = useMemo(() => {
@@ -48,8 +80,8 @@ export default function Prices() {
   const products = useMemo(() => {
     let list = data?.products || [];
     if (category) list = list.filter((p) => p.category === category);
-    if (q.trim()) {
-      const ql = q.trim().toLowerCase();
+    if (qTrim) {
+      const ql = qTrim.toLowerCase();
       list = list.filter((p) =>
         (p.name || "").toLowerCase().includes(ql) ||
         (p.slug || "").toLowerCase().includes(ql) ||
@@ -58,12 +90,16 @@ export default function Prices() {
     }
     if (onlyFav) list = list.filter((p) => favs.has(p.slug));
     return [...list].sort(SORTS[sort]?.fn || SORTS.name.fn);
-  }, [data, category, q, sort, onlyFav, favs]);
+  }, [data, category, qTrim, sort, onlyFav, favs]);
 
   if (loading && !data) return <LoadingBlock />;
   if (error && !data) return <ErrorBox message={error} onRetry={reload} />;
 
   const categories = data?.categories || [];
+  const catName = (key) => categories.find((c) => c.key === key)?.name || key;
+  const emptyText = onlyFav && favs.size === 0
+    ? "Noch keine Favoriten – tippe auf das Stern-Symbol, um Produkte zu merken."
+    : "Suche oder Filter anpassen.";
 
   return (
     <div className="page">
@@ -143,7 +179,7 @@ export default function Prices() {
       <div className="result-count muted">{products.length} Produkte</div>
 
       {products.length === 0 ? (
-        <EmptyState title="Keine Preise gefunden" text="Suche oder Filter anpassen." />
+        <EmptyState title="Keine Preise gefunden" text={emptyText} />
       ) : (
         <>
           <div className="panel table-wrap price-table-desktop">
@@ -166,6 +202,8 @@ export default function Prices() {
                     key={p.slug}
                     onClick={() => navigate(`/produkt/${p.slug}`)}
                     onKeyDown={(e) => {
+                      // Nur wenn die Zeile selbst fokussiert ist – nicht bei Favoriten-Button.
+                      if (e.target !== e.currentTarget) return;
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
                         navigate(`/produkt/${p.slug}`);
@@ -185,6 +223,7 @@ export default function Prices() {
                           e.stopPropagation();
                           toggleFav(p.slug);
                         }}
+                        onKeyDown={(e) => e.stopPropagation()}
                       >
                         <Star size={16} aria-hidden="true" />
                       </button>
@@ -192,10 +231,10 @@ export default function Prices() {
                     <td>
                       <div className="cell-product">
                         <strong>{p.name}</strong>
-                        <span className="muted cell-sub">{p.name !== p.market_name ? `${p.series_count} Preisreihen` : ""}</span>
+                        <span className="muted cell-sub">{p.series_count} Preisreihen</span>
                       </div>
                     </td>
-                    <td><span className="muted">{categories.find((c) => c.key === p.category)?.name || p.category}</span></td>
+                    <td><span className="muted">{catName(p.category)}</span></td>
                     <td className="num"><Value value={p.value} unit={p.unit} size="sm" /></td>
                     <td className="num">
                       <ChangeBadge changeAbs={p.change_abs} changePct={p.change_pct} unit={p.unit} prevDate={p.prev_date} compact />
@@ -216,11 +255,12 @@ export default function Prices() {
 
           <div className="price-cards-mobile">
             {products.map((p) => (
-              <Link key={p.slug} to={`/produkt/${p.slug}`} className="price-card panel">
+              <article key={p.slug} className="price-card panel">
+                <Link to={`/produkt/${p.slug}`} className="price-card-link" aria-label={`${p.name} Details öffnen`} />
                 <div className="pc-head">
                   <div>
                     <strong>{p.name}</strong>
-                    <div className="muted small">{categories.find((c) => c.key === p.category)?.name || p.category}</div>
+                    <div className="muted small">{catName(p.category)}</div>
                   </div>
                   <button
                     type="button"
@@ -228,7 +268,6 @@ export default function Prices() {
                     aria-label={favs.has(p.slug) ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen"}
                     aria-pressed={favs.has(p.slug)}
                     onClick={(e) => {
-                      e.preventDefault();
                       e.stopPropagation();
                       toggleFav(p.slug);
                     }}
@@ -248,7 +287,7 @@ export default function Prices() {
                   <SourceBadge sourceId={p.source_id} />
                   {p.stale && <StaleTag />}
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </>
